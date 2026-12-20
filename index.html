@@ -1,16 +1,19 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Burj Al Riyad</title>
+<title>برج الرياض</title>
 <link rel="alternate" hreflang="en" href="https://burjalriyad.com/">
 <link rel="alternate" hreflang="ar" href="https://burjalriyad.com/ar/">
 <style>
-@font-face{font-family:Poppins;font-style:normal;font-weight:200;font-display:swap;src:url(fonts/poppins-latin-200-normal.woff2) format("woff2")}
-@font-face{font-family:Poppins;font-style:normal;font-weight:300;font-display:swap;src:url(fonts/poppins-latin-300-normal.woff2) format("woff2")}
-@font-face{font-family:Poppins;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/poppins-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:Poppins;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/poppins-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:"Noto Naskh Arabic";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/noto-naskh-arabic-arabic-500-normal.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-style:normal;font-weight:200;font-display:swap;src:url(../fonts/poppins-latin-200-normal.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-style:normal;font-weight:300;font-display:swap;src:url(../fonts/poppins-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/poppins-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/poppins-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans Arabic";font-style:normal;font-weight:200;font-display:swap;src:url(../fonts/noto-sans-arabic-arabic-200-normal.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans Arabic";font-style:normal;font-weight:300;font-display:swap;src:url(../fonts/noto-sans-arabic-arabic-300-normal.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans Arabic";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/noto-sans-arabic-arabic-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans Arabic";font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/noto-sans-arabic-arabic-500-normal.woff2) format("woff2")}
 </style>
 <style>
 /* Layout: airy light page, a hero with a schematic tower elevation, one narrow reading column, thin rules, brass accent in small details only. */
@@ -184,33 +187,62 @@ footer { margin-top: 100px; border-top: 1px solid var(--rule); padding-block: 32
 @media (prefers-reduced-motion: reduce) { .tower-fig .bnd { transition: none; } }
 .visit.dl svg{transform:none}.visit.dl:hover svg,.visit.dl:focus-visible svg{transform:translateY(4px)}
 </style>
+<style>
+/* Arabic / right-to-left overrides */
+:root{--font:"Noto Sans Arabic","Poppins","Helvetica Neue",Arial,sans-serif;--font-lat:"Poppins","Helvetica Neue",Arial,sans-serif}
+body{line-height:1.9}
+h1,.lead,h2,.where,label.f,th,caption,.facts span,.by .eyebrow,.foot-row,.by-name,.visit,.badge,.cta,nav,.note{letter-spacing:0 !important;text-transform:none !important}
+h1{font-size:clamp(50px,9vw,104px);line-height:1.2;font-weight:200}
+h1 small{display:block;font-family:var(--font-lat);font-size:clamp(20px,2.6vw,30px);letter-spacing:.14em !important;text-transform:uppercase !important;font-weight:300;color:#e6cfa6;margin-top:14px;line-height:1.3}
+.hero-media img{transform:none}
+.hero-media::after{background:linear-gradient(270deg,rgba(8,12,22,.66) 0%,rgba(8,12,22,.34) 38%,rgba(8,12,22,.04) 62%)}
+@media (max-width:820px){.hero-media::after{background:linear-gradient(180deg,rgba(8,12,22,.55),rgba(8,12,22,.35))}}
+.badge{right:auto;left:20px}
+.hero.has-media .ar{text-align:right}
+.hero p.sub{max-width:24em}
+.lead{line-height:1.7;font-size:26px}
+h2{font-size:15px;font-weight:500}
+caption{text-align:start;font-size:14px}
+th,td{text-align:start;padding:16px 0 16px 12px}
+th:last-child{text-align:start;padding-right:0}
+td.lv{direction:ltr;unicode-bidi:isolate;text-align:right;width:86px}
+.tower-fig svg{direction:ltr}
+.tower-fig text{font-family:var(--font)}
+.prog .tower-fig{justify-self:start}
+.consent{text-align:start}
+label.f{font-size:14px}
+.visit svg{transform:scaleX(-1)}
+.visit:hover svg,.visit:focus-visible svg{transform:scaleX(-1) translateX(6px)}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.foot-row{font-size:13px}
+.lat{font-family:var(--font-lat)}
+.visit.dl svg{transform:none}.visit.dl:hover svg,.visit.dl:focus-visible svg{transform:translateY(4px)}
+</style>
 
 <div class="wrap">
   <header>
-    <a class="brand" href="#top">Burj Al Riyad</a>
-    <nav aria-label="Primary">
-      <a href="#project">Project</a>
-      <a href="#programme">Programme</a>
-      <a href="#location">Location</a>
-      <a href="#vision">Vision 2030</a>
-      <a href="#inquiries">Inquiries</a>
-      <a href="ar/" lang="ar" hreflang="ar" style="font-family:var(--font-ar)">العربية</a>
-      <a class="pill" href="#register">Register interest</a>
+    <a class="brand" href="#top">برج الرياض</a>
+    <nav aria-label="القائمة الرئيسية">
+      <a href="#project">المشروع</a>
+      <a href="#programme">البرنامج</a>
+      <a href="#location">الموقع</a>
+      <a href="#vision">رؤية 2030</a>
+      <a href="#inquiries">الاستفسارات</a>
+      <a class="lat" href="../" lang="en" hreflang="en">English</a>
+      <a class="pill" href="#register">سجّل اهتمامك</a>
     </nav>
   </header>
 </div>
 
 <div id="top" class="hero">
-  <div class="hero-media" aria-hidden="true"><video id="heroVideo" autoplay muted loop playsinline><source src="assets/hero.mp4" type="video/mp4"></video><img id="heroImg" src="exterior.jpg" alt=""></div>
-  <svg class="skyline" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="70" width="43" height="40"/><rect x="46" y="48" width="35" height="62"/><rect x="84" y="76" width="47" height="34"/><rect x="134" y="32" width="27" height="78"/><rect x="164" y="60" width="53" height="50"/><rect x="220" y="80" width="37" height="30"/><rect x="260" y="44" width="31" height="66"/><rect x="294" y="66" width="57" height="44"/><rect x="354" y="26" width="33" height="84"/><rect x="390" y="72" width="49" height="38"/><rect x="442" y="52" width="41" height="58"/><rect x="486" y="82" width="67" height="28"/><rect x="556" y="38" width="35" height="72"/><rect x="594" y="64" width="47" height="46"/><rect x="644" y="74" width="31" height="36"/><rect x="678" y="46" width="53" height="64"/><rect x="734" y="70" width="43" height="40"/><rect x="780" y="30" width="37" height="80"/><rect x="820" y="76" width="57" height="34"/><rect x="880" y="52" width="35" height="58"/><rect x="918" y="66" width="49" height="44"/><rect x="970" y="40" width="41" height="70"/><rect x="1014" y="72" width="53" height="38"/><rect x="1070" y="50" width="33" height="60"/><rect x="1106" y="78" width="47" height="32"/><rect x="1156" y="60" width="41" height="50"/></svg>
-  <span class="badge">Artist's impression</span>
+  <div class="hero-media" aria-hidden="true"><img id="heroImg" src="../exterior.jpg" alt=""></div>
+  <span class="badge">تصوّر فني</span>
   <div class="hero-inner">
     <div>
-      <p class="where">Riyadh · Kingdom of Saudi Arabia</p>
-      <h1>Burj<br>Al Riyad</h1>
-      <div class="ar" lang="ar" dir="rtl">برج الرياض</div>
-      <p class="sub">Where hospitality, tourism, medicine and education meet.</p>
-      <a class="cta" href="#register">Register your interest</a>
+      <p class="where">الرياض · المملكة العربية السعودية</p>
+      <h1>برج الرياض<small>Burj Al Riyad</small></h1>
+      <p class="sub" style="margin-top:26px">حيث تلتقي الضيافة والسياحة والطب والتعليم.</p>
+      <a class="cta" href="#register">سجّل اهتمامك</a>
     </div>
   </div>
 </div>
@@ -218,54 +250,43 @@ footer { margin-top: 100px; border-top: 1px solid var(--rule); padding-block: 32
 <div class="wrap">
   <section id="project">
     <div class="col">
-      <p class="lead">Teaching, health, work, residence and amenity, stacked on a single plot of Riyadh.</p>
-      <p>The scheme brings academic space, student housing, offices and serviced apartments into one building, with medical floors for diagnostics, rehabilitation, pharma and wellness below, dining in the middle, and a shared sky lobby with high dining at the top.</p>
+      <p class="lead">التعليم والصحة والعمل والسكن والمرافق، متراصّة على قطعة أرض واحدة في الرياض.</p>
+      <p>يجمع المشروع في مبنى واحد مساحات أكاديمية وسكنًا للطلاب ومكاتب وشققًا مخدومة، مع طوابق طبية للتشخيص وإعادة التأهيل والصيدلية والعافية في الأسفل، ومطاعم في المنتصف، وبهوًا علويًا مشتركًا مع مطاعم راقية في القمة.</p>
       <ul class="facts">
-        <li><b>In development</b><span>Status</span></li>
-        <li><b>42</b><span>Levels</span></li>
-        <li><b>Mixed use</b><span>Use</span></li>
+        <li><b>قيد التطوير</b><span>الحالة</span></li>
+        <li><b class="lat">42</b><span>طابقًا</span></li>
+        <li><b>متعدد الاستخدامات</b><span>الاستخدام</span></li>
       </ul>
-      <a class="visit dl" href="Burj-Al-Riyad-Project-Brief.pdf" download style="margin-top:32px"><span>Download project brief (PDF)</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v13M6 12l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    </div>
-  </section>
-
-  <section id="gallery" hidden>
-    <div class="gallery-wrap">
-      <div class="col"><h2>The building</h2></div>
-      <div class="gallery" id="gal">
-        <figure><img src="assets/lobby.jpg" alt="Sky lobby of the proposed tower"><figcaption>Sky lobby <i>· Artist's impression</i></figcaption></figure>
-        <figure><img src="assets/apartments.jpg" alt="Serviced apartment interior"><figcaption>Serviced apartment <i>· Artist's impression</i></figcaption></figure>
-        <figure><img src="assets/offices.jpg" alt="Office floor of the proposed tower"><figcaption>Office floor <i>· Artist's impression</i></figcaption></figure>
-      </div>
+      <a class="visit dl" href="../Burj-Al-Riyad-Project-Brief.pdf" download style="margin-top:32px"><span>تحميل موجز المشروع (PDF، بالإنجليزية)</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v13M6 12l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
   </section>
 
   <section id="programme">
     <div class="prog">
       <div class="prog-main">
-      <h2>Programme</h2>
+      <h2>البرنامج</h2>
       <div class="table-wrap">
         <table id="stack">
-          <caption>The stack, indicative</caption>
+          <caption>توزيع الطوابق، استرشادي</caption>
           <thead class="sr">
-            <tr><th scope="col">Levels</th><th scope="col">Use</th></tr>
+            <tr><th scope="col">الطوابق</th><th scope="col">الاستخدام</th></tr>
           </thead>
           <tbody>
-            <tr data-b="41"><td class="lv">41–42</td><td class="use">Sky lobby, high dining and crown level</td></tr>
-            <tr data-b="34"><td class="lv">30–40</td><td class="use">Serviced apartments</td></tr>
-            <tr data-b="25"><td class="lv">25–29</td><td class="use">Offices</td></tr>
-            <tr data-b="22"><td class="lv">22–24</td><td class="use">Dining and sports</td></tr>
-            <tr data-b="14"><td class="lv">12–21</td><td class="use">Student housing or offices</td></tr>
-            <tr data-b="6"><td class="lv">6–11</td><td class="use">Academic floors</td></tr>
-            <tr data-b="2"><td class="lv">2–5</td><td class="use">Medical, diagnostics, rehabilitation, pharma and wellness</td></tr>
-            <tr data-b="1"><td class="lv">1</td><td class="use">Podium, lobby and café</td></tr>
+            <tr data-b="41"><td class="lv">41–42</td><td class="use">بهو علوي ومطاعم راقية وطابق التاج</td></tr>
+            <tr data-b="34"><td class="lv">30–40</td><td class="use">شقق مخدومة</td></tr>
+            <tr data-b="25"><td class="lv">25–29</td><td class="use">مكاتب</td></tr>
+            <tr data-b="22"><td class="lv">22–24</td><td class="use">مطاعم ومرافق رياضية</td></tr>
+            <tr data-b="14"><td class="lv">12–21</td><td class="use">سكن للطلاب أو مكاتب</td></tr>
+            <tr data-b="6"><td class="lv">6–11</td><td class="use">طوابق أكاديمية</td></tr>
+            <tr data-b="2"><td class="lv">2–5</td><td class="use">طبي وتشخيصي وإعادة تأهيل وصيدلية وعافية</td></tr>
+            <tr data-b="1"><td class="lv">1</td><td class="use">القاعدة والبهو والمقهى</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note">Level allocations are indicative and subject to design development. Floors marked "or" can be configured for either use.</p>
+      <p class="note">توزيع الطوابق استرشادي ويخضع لتطوير التصميم. الطوابق المحددة بعبارة «أو» يمكن تهيئتها لأي من الاستخدامين.</p>
       </div>
     <figure class="tower-fig" id="fig">
-      <svg viewBox="0 0 340 540" role="img" aria-label="Schematic elevation of the 42-level tower showing the proposed arrangement of uses">
+      <svg viewBox="0 0 340 540" role="img" aria-label="مقطع تخطيطي للبرج ذي 42 طابقًا يوضح التوزيع المقترح للاستخدامات">
         <line x1="120" y1="10" x2="120" y2="40" stroke="var(--muted)" stroke-width="1.5"/>
         <rect class="bnd" data-b="41" x="70" y="40" width="100" height="22" fill="var(--b32)"/>
         <rect class="bnd" data-b="34" x="70" y="62" width="100" height="121" fill="var(--b28)"/>
@@ -285,14 +306,14 @@ footer { margin-top: 100px; border-top: 1px solid var(--rule); padding-block: 32
         <text x="62" y="418" text-anchor="end">6–11</text>
         <text x="62" y="473" text-anchor="end">2–5</text>
         <text x="62" y="499" text-anchor="end">1</text>
-        <text x="180" y="55">Sky lobby, high dining</text>
-        <text x="180" y="126">Serviced apartments</text>
-        <text x="180" y="214">Offices</text>
-        <text x="180" y="258">Dining and sports</text>
-        <text x="180" y="330">Student housing or offices</text>
-        <text x="180" y="418">Academic floors</text>
-        <text x="180" y="473">Medical, diagnostics</text>
-        <text x="180" y="499">Podium, lobby, café</text>
+        <text x="180" y="55">بهو علوي ومطاعم راقية</text>
+        <text x="180" y="126">شقق مخدومة</text>
+        <text x="180" y="214">مكاتب</text>
+        <text x="180" y="258">مطاعم ورياضة</text>
+        <text x="180" y="330">سكن طلابي أو مكاتب</text>
+        <text x="180" y="418">طوابق أكاديمية</text>
+        <text x="180" y="473">طبي وتشخيصي</text>
+        <text x="180" y="499">القاعدة والبهو والمقهى</text>
       </svg>
     </figure>
     </div>
@@ -300,52 +321,52 @@ footer { margin-top: 100px; border-top: 1px solid var(--rule); padding-block: 32
 
   <section id="location">
     <div class="col">
-      <h2>Location</h2>
-      <p>The site is in Riyadh, Kingdom of Saudi Arabia.</p>
+      <h2>الموقع</h2>
+      <p>يقع الموقع في الرياض، المملكة العربية السعودية.</p>
     </div>
   </section>
 
   <section id="vision">
     <div class="col">
-      <h2>Vision 2030</h2>
-      <p>Burj Al Riyad is planned around four priorities of Saudi Vision 2030.</p>
+      <h2>رؤية <span class="lat">2030</span></h2>
+      <p>صُمّم برج الرياض حول أربع أولويات من رؤية السعودية <span class="lat">2030</span>.</p>
       <ul class="vis">
-        <li><b>Tourism</b><span>A public sky lobby and high dining, with serviced apartments for visitors.</span></li>
-        <li><b>Hospitality education</b><span>Academic floors and student housing beside working hospitality.</span></li>
-        <li><b>Healthcare access</b><span>Medical floors for diagnostics and rehabilitation in the city.</span></li>
-        <li><b>Grade A offices</b><span>Workspace for companies establishing regional headquarters (RHQ) in Riyadh.</span></li>
+        <li><b>السياحة</b><span>بهو علوي مفتوح للزوار ومطاعم راقية، مع شقق مخدومة للضيوف.</span></li>
+        <li><b>التعليم الفندقي</b><span>طوابق أكاديمية وسكن للطلاب إلى جانب ضيافة فعلية.</span></li>
+        <li><b>الوصول إلى الرعاية الصحية</b><span>طوابق طبية للتشخيص وإعادة التأهيل داخل المدينة.</span></li>
+        <li><b>مكاتب من الفئة الأولى</b><span>مساحات عمل للشركات التي تؤسس مقارّها الإقليمية (<span class="lat">RHQ</span>) في الرياض.</span></li>
       </ul>
-      <h3 class="sub">Sustainability</h3>
-      <p>The project is aligned with the Ten Principles of the UN Global Compact and supports three Sustainable Development Goals: SDG 4 on quality education, SDG 6 on clean water and sanitation, and SDG 11 on sustainable cities and communities.</p>
-      <p>Residents, students, patients and visitors will find clean water on every floor, step-free access throughout, and a building run efficiently. Those who build and operate it will work under fair labour standards, and the design will respect local values.</p>
+      <h3 class="sub">الاستدامة</h3>
+      <p>يتوافق المشروع مع المبادئ العشرة للاتفاق العالمي للأمم المتحدة ويدعم ثلاثة من أهداف التنمية المستدامة: الهدف <span class="lat">4</span> بشأن التعليم الجيد، والهدف <span class="lat">6</span> بشأن المياه النظيفة والنظافة الصحية، والهدف <span class="lat">11</span> بشأن المدن والمجتمعات المستدامة.</p>
+      <p>سيجد السكان والطلاب والمرضى والزوار مياهً نظيفة في كل طابق، وسهولة في الوصول في أرجاء المبنى، ومبنى يُدار بكفاءة. وسيعمل من يبنونه ويشغّلونه في ظل معايير عمل عادلة، وسيراعي التصميم القيم المحلية.</p>
     </div>
   </section>
 
   <section id="register">
     <div class="col">
       <div class="panel">
-        <h2>Register your interest</h2>
-        <p class="lead" style="font-size:24px">Be the first to hear when information on Burj Al Riyad is released.</p>
+        <h2>سجّل اهتمامك</h2>
+        <p class="lead" style="font-size:24px">كن من أوائل من يعلمون عند صدور معلومات عن برج الرياض.</p>
         <form id="reg" novalidate>
           <div class="row2">
-            <label class="f" for="name">Full name<input type="text" id="name" name="name" autocomplete="name" required></label>
-            <label class="f" for="email">Email<input type="email" id="email" name="email" autocomplete="email" required></label>
+            <label class="f" for="name">الاسم الكامل<input type="text" id="name" name="name" autocomplete="name" required></label>
+            <label class="f" for="email">البريد الإلكتروني<input type="email" id="email" name="email" autocomplete="email" dir="ltr" style="text-align:right" required></label>
           </div>
-          <label class="f" for="topic">I am interested in
+          <label class="f" for="topic">أنا مهتم بـ
             <select id="topic" name="topic" autocomplete="off">
-              <option value="" selected disabled>Select one</option>
-              <option>Offices</option>
-              <option>Serviced apartments</option>
-              <option>Student housing or pods</option>
-              <option>Academic partnership</option>
-              <option>Operator or tenant enquiry</option>
-              <option>Something else</option>
+              <option value="" selected disabled>اختر</option>
+              <option value="Offices">مكاتب</option>
+              <option value="Serviced apartments">شقق مخدومة</option>
+              <option value="Student housing or pods">سكن للطلاب أو وحدات مدمجة</option>
+              <option value="Academic partnership">شراكة أكاديمية</option>
+              <option value="Operator or tenant enquiry">استفسار مشغّل أو مستأجر</option>
+              <option value="Something else">أمر آخر</option>
             </select>
           </label>
-          <label class="consent" for="consent"><input type="checkbox" id="consent" name="consent" required><span>I agree that Zerkin Capital Limited may use these details to contact me about Burj Al Riyad. I can withdraw this at any time by writing to Zerkin Capital.</span></label>
-          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-          <p class="note" style="font-size:13px;color:var(--muted);margin:0">Your details are used only to contact you about Burj Al Riyad and are handled on our behalf by our form provider, Formspree. See our <a href="privacy.html">privacy notice</a>.</p>
-          <button class="cta" type="submit">Register interest</button>
+          <label class="consent" for="consent"><input type="checkbox" id="consent" name="consent" required><span>أوافق على أن تستخدم شركة <span class="ltr lat">Zerkin Capital Limited</span> هذه البيانات للتواصل معي بشأن برج الرياض. ويمكنني سحب موافقتي في أي وقت بمراسلة <span class="ltr lat">Zerkin Capital</span>.</span></label>
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0">
+          <p class="note" style="font-size:14px;color:var(--muted);margin:0">تُستخدم بياناتك فقط للتواصل معك بشأن برج الرياض، وتعالجها نيابةً عنا مزوّدة خدمة النماذج <span class="ltr lat">Formspree</span>. اطّلع على <a href="../privacy.html">إشعار الخصوصية</a> (بالإنجليزية).</p>
+          <button class="cta" type="submit">سجّل اهتمامك</button>
           <p id="status" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -354,34 +375,33 @@ footer { margin-top: 100px; border-top: 1px solid var(--rule); padding-block: 32
 
   <section id="inquiries">
     <div class="col">
-      <h2>Inquiries</h2>
-      <p>Burj Al Riyad is being developed by Zerkin Capital Limited, London. Please send operator, academic partner and investor inquiries in writing to <a href="mailto:inquiries@burjalriyad.com">inquiries@burjalriyad.com</a>.</p>
+      <h2>الاستفسارات</h2>
+      <p>يطوّر برج الرياض شركة <span class="ltr lat">Zerkin Capital Limited</span> في لندن. يُرجى إرسال استفسارات المشغّلين والشركاء الأكاديميين والمستثمرين كتابةً إلى <a class="ltr lat" href="mailto:inquiries@burjalriyad.com">inquiries@burjalriyad.com</a>.</p>
       <div class="by">
-        <p class="eyebrow">Developed and held by</p>
-        <p class="by-name">Zerkin Capital</p>
-        <p class="by-line">A real estate investment and development platform.</p>
+        <p class="eyebrow">تطوير وملكية</p>
+        <p class="by-name lat">Zerkin Capital</p>
+        <p class="by-line">مطوّر ومالك طويل الأجل لعقارات سلاسل التبريد والرعاية الصحية والتعليم.</p>
       </div>
-      <a class="visit" href="https://zerkincapital.com" target="_blank" rel="noopener"><span>Zerkin Capital</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="visit" href="https://zerkincapital.com" target="_blank" rel="noopener"><span class="lat">Zerkin Capital</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
   </section>
 
   <footer>
     <div class="col">
-      Burj Al Riyad is a proposed development, and the plans shown here will keep evolving as the design develops. Level allocations and images are indicative. This page is for information only. It is not an offer to lease, rent, reserve or invest, and registering your interest does not commit you or us to anything.
+      برج الرياض مشروع تطويري مقترح، وستستمر الخطط المعروضة هنا في التطور مع تقدّم التصميم. توزيع الطوابق والصور استرشادية. هذه الصفحة لأغراض المعلومات فقط، وهي ليست عرضًا للتأجير أو الاستئجار أو الحجز أو الاستثمار، وتسجيل اهتمامك لا يُلزمك ولا يُلزمنا بأي شيء.
     </div>
     <div class="foot-row">
-      <span>Burj Al Riyad · <span class="ar-s" lang="ar" dir="rtl">برج الرياض</span></span>
-      <a href="mailto:inquiries@burjalriyad.com">inquiries@burjalriyad.com</a>
-      <a href="anti-corruption.html">Anti-corruption statement</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="imprint.html">Imprint</a>
-      <span>© 2026 Zerkin Capital Limited</span>
+      <span>برج الرياض · <span class="lat">Burj Al Riyad</span></span>
+      <a class="ltr lat" href="mailto:inquiries@burjalriyad.com">inquiries@burjalriyad.com</a>
+      <a href="../anti-corruption.html">بيان مكافحة الفساد (بالإنجليزية)</a>
+      <a href="../privacy.html">الخصوصية (بالإنجليزية)</a>
+      <a href="../imprint.html">بيانات الشركة (بالإنجليزية)</a>
+      <span>© 2026 <span class="lat">Zerkin Capital Limited</span></span>
     </div>
   </footer>
 </div>
 
 <script>
-/* Set FORM_ENDPOINT to your form service URL (for example a Formspree endpoint) on the live site. */
 var FORM_ENDPOINT = "https://formspree.io/f/xrpeawyp";
 
 (function () {
@@ -413,19 +433,19 @@ var FORM_ENDPOINT = "https://formspree.io/f/xrpeawyp";
     e.preventDefault();
     var name = form.elements.name.value.trim();
     var email = form.elements.email.value.trim();
-    if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { say("Enter your name and a valid email address.", true); return; }
-    if (!form.elements.topic.value) { say("Please choose what you are interested in.", true); return; }
-    if (!form.elements.consent.checked) { say("Please tick the consent box so we can contact you.", true); return; }
-    if (!FORM_ENDPOINT) { say("Registration is not connected yet. Nothing has been sent.", true); return; }
-    say("Sending…", false);
+    if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { say("أدخل اسمك وبريدًا إلكترونيًا صحيحًا.", true); return; }
+    if (!form.elements.topic.value) { say("يُرجى اختيار مجال اهتمامك.", true); return; }
+    if (!form.elements.consent.checked) { say("يُرجى تحديد خانة الموافقة حتى نتمكن من التواصل معك.", true); return; }
+    if (!FORM_ENDPOINT) { say("التسجيل غير متصل بعد. لم يتم إرسال أي شيء.", true); return; }
+    say("جارٍ الإرسال…", false);
     fetch(FORM_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({ name: name, email: email, topic: form.elements.topic.value, consent: true, _gotcha: form.elements._gotcha.value })
+      body: JSON.stringify({ name: name, email: email, topic: form.elements.topic.value, consent: true, language: "ar", _gotcha: form.elements._gotcha.value })
     }).then(function (r) {
-      if (r.ok) { form.reset(); say("Thank you. Your details have been received.", false); }
-      else { say("Something went wrong. Please try again later.", true); }
-    }).catch(function () { say("Something went wrong. Please try again later.", true); });
+      if (r.ok) { form.reset(); say("شكرًا لك. تم استلام بياناتك.", false); }
+      else { say("حدث خطأ ما. يُرجى المحاولة لاحقًا.", true); }
+    }).catch(function () { say("حدث خطأ ما. يُرجى المحاولة لاحقًا.", true); });
   });
 })();
 
