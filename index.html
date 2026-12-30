@@ -1,476 +1,1001 @@
-<!doctype html>
-<html lang="en">
-<meta charset="utf-8">
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Burj Al Riyad</title>
-<link rel="alternate" hreflang="en" href="https://burjalriyad.com/">
-<link rel="alternate" hreflang="ar" href="https://burjalriyad.com/ar/">
+<title>Kaganate — холодильные склады у подножия Алатау</title>
+<meta name="claude:search" content="A one-page website for Kaganate, a cold-storage warehouse developer in Almaty, Kazakhstan. Visitors read about the planned frozen and chilled warehouse, scroll through a temperature scene, explore an interactive building cross-section and find contact details. It has a line-drawn mountain hero, snowfall and Russian, Kazakh and English versions, like a modern real-estate developer landing page.">
+<meta name="description" content="Kaganate builds temperature-controlled warehouses in Almaty and Central Asia and leases them long-term to food, pharma and retail companies. A Zerkin Capital company.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#eef2f1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kaganate">
+<meta property="og:url" content="https://kaganate.com/">
+<meta property="og:title" content="Kaganate — холодильные склады у подножия Алатау">
+<meta property="og:description" content="Строим склады с контролируемой температурой в Алматы и сдаём их в долгосрочную аренду компаниям в сфере продуктов питания, фармацевтики и ритейла.">
+<meta property="og:image" content="https://kaganate.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="kk_KZ">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kaganate.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Montserrat:wght@500;600&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:Poppins;font-style:normal;font-weight:200;font-display:swap;src:url(fonts/poppins-latin-200-normal.woff2) format("woff2")}
-@font-face{font-family:Poppins;font-style:normal;font-weight:300;font-display:swap;src:url(fonts/poppins-latin-300-normal.woff2) format("woff2")}
-@font-face{font-family:Poppins;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/poppins-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:Poppins;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/poppins-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:"Noto Naskh Arabic";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/noto-naskh-arabic-arabic-500-normal.woff2) format("woff2")}
-.hero-media img { object-position: 62% 22%; }
-.hero.has-media { min-height: max(min(92vh, 900px), min(52vw, 1300px)); }
-@media (max-width: 820px) { .hero-media img { object-position: 63% 40%; } }
-#reg[hidden], .sent[hidden] { display: none; }
-.sent { outline: none; padding: 8px 0 4px; }
-.sent svg { display: block; width: 52px; height: 52px; margin-bottom: 20px; }
-.sent circle, .sent path { fill: none; stroke: #12161d; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.sent path { stroke-dasharray: 32; animation: tick .5s .15s ease-out both; }
-@keyframes tick { from { stroke-dashoffset: 32; } to { stroke-dashoffset: 0; } }
-.sent .big { font-size: 24px; line-height: 1.35; font-weight: 400; margin: 0 0 8px; }
-.sent p { margin: 0; overflow-wrap: anywhere; }
-.sent button { font: inherit; font-size: 15px; background: none; border: 0; padding: 0; margin-top: 20px; color: inherit; text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
-@media (prefers-reduced-motion: reduce) { .sent path { animation: none; } }
+:root{
+  --glacier:#eef2f1;
+  --snow:#f8faf9;
+  --slate:#26363e;
+  --slate-soft:#56666d;
+  --frost:#a7c3cc;
+  --frost-deep:#7fa3af;
+  --aport:#a8322b;
+  --steppe:#c4ad74;
+  --rule:#cdd8d9;
+  --display:"Unbounded",system-ui,sans-serif;
+  --body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --gutter:clamp(20px,4vw,56px);
+  --max:1240px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--glacier);color:var(--slate);font:400 1.125rem/1.6 var(--body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,p,dl,dd,ol,ul{margin:0;padding:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--aport);outline-offset:4px}
+.frame{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+
+/* ---------- header ---------- */
+.top{position:absolute;inset:0 0 auto;z-index:5}
+.top .frame{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:28px}
+.mark svg{flex:none;border-radius:6px}
+.mark{font:500 1.15rem/1 var(--display);letter-spacing:-.01em;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.menu{display:flex;gap:28px;align-items:baseline;font-size:.95rem}
+.menu a{text-decoration:none;color:var(--slate-soft)}
+.menu a:hover{color:var(--slate)}
+.langs{display:flex;gap:12px;padding-left:20px;border-left:1px solid var(--rule)}
+.langs button{all:unset;cursor:pointer;color:var(--slate-soft);font-size:.95rem}
+.langs button[aria-pressed="true"]{color:var(--slate);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:max(680px,100svh);display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(180deg,#fbfcfc 0%,#f3f7f7 40%,#e8eff1 78%,var(--glacier) 100%)}
+.hero-copy{position:relative;z-index:2;width:100%;padding-top:clamp(130px,18vh,190px);padding-bottom:26vh}
+.hero h1{font:500 clamp(2.5rem,6.2vw,5.6rem)/1.02 var(--display);letter-spacing:-.035em;max-width:14ch}
+.hero .lead{margin-top:28px;max-width:46ch;font-size:clamp(1.05rem,1.4vw,1.25rem);color:var(--slate-soft)}
+.actions{margin-top:36px;display:flex;flex-wrap:wrap;align-items:center;gap:28px}
+.button{display:inline-block;background:var(--aport);color:#fff;text-decoration:none;font-weight:500;padding:15px 26px;border-radius:3px;transition:background .2s}
+.button:hover{background:#8e2923}
+.quiet-link{color:var(--slate);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.ridge{position:absolute;left:0;right:0;bottom:0;height:50%;z-index:1}
+.ridge svg{width:100%;height:100%;display:block;overflow:visible}
+.ridge path{stroke:var(--slate);stroke-width:1;vector-effect:non-scaling-stroke}
+::selection{background:var(--frost);color:var(--slate)}
+.night{position:relative;height:clamp(120px,14vw,190px);margin-bottom:clamp(40px,6vw,80px)}
+.night svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.night path{stroke:var(--frost);stroke-width:1;vector-effect:non-scaling-stroke;fill:var(--slate)}
+footer.contact{padding-top:clamp(30px,4vw,60px)}
+.peak-note{position:absolute;z-index:2;font-size:.82rem;color:var(--slate-soft);white-space:nowrap}
+.peak-note::after{content:"";display:block;width:1px;height:34px;background:var(--slate-soft);margin:6px 0 0 0}
+
+/* ---------- statement ---------- */
+.statement{padding:clamp(90px,12vw,170px) 0}
+.statement .frame{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.side-title{grid-column:1/span 3;font-size:.95rem;font-weight:400;color:var(--slate-soft);padding-top:.6em}
+.statement p{grid-column:5/span 8;font:400 clamp(1.4rem,2.5vw,2.15rem)/1.38 var(--body);letter-spacing:-.01em;max-width:34ch}
+.statement p + p{grid-column:5/span 6;margin-top:28px;font-size:1.125rem;line-height:1.65;color:var(--slate-soft);max-width:52ch;letter-spacing:0}
+
+/* ---------- building ---------- */
+.building{padding:clamp(70px,9vw,130px) 0;border-top:1px solid var(--rule)}
+.building-head{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end}
+.building-head h2{grid-column:1/span 7;font:500 clamp(1.9rem,3.6vw,3.1rem)/1.08 var(--display);letter-spacing:-.03em}
+.building-head .status{grid-column:9/span 4;font-size:.98rem;color:var(--slate-soft);display:flex;gap:12px;align-items:baseline}
+.status i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--aport);transform:translateY(-1px)}
+.section-drawing{margin:56px 0 0;overflow-x:auto}
+.section-drawing svg{display:block;width:100%;min-width:760px;height:auto}
+.section-drawing text{font-family:var(--body);fill:var(--slate)}
+.section-drawing .t-big{font-family:var(--display);font-weight:500;letter-spacing:-.03em}
+.section-drawing .t-small{fill:var(--slate-soft)}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);margin-top:56px;border-top:1px solid var(--slate)}
+.specs div{padding:22px 24px 26px 0;border-bottom:1px solid var(--rule)}
+.specs dt{font-size:.9rem;color:var(--slate-soft);margin-bottom:6px}
+.specs dd{font-size:1.2rem;font-weight:500}
+
+/* ---------- apple interlude ---------- */
+.interlude{background:var(--slate);color:var(--glacier);padding:clamp(80px,11vw,150px) 0;position:relative;overflow:hidden}
+.interlude .frame{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:center}
+.apple{grid-column:1/span 4}
+.apple svg{width:100%;max-width:300px;height:auto;display:block}
+.interlude blockquote{grid-column:6/span 7;margin:0;font:400 clamp(1.5rem,2.8vw,2.4rem)/1.3 var(--body);letter-spacing:-.01em;max-width:30ch}
+.interlude cite{display:block;margin-top:26px;font-style:normal;font-size:1rem;color:var(--frost);max-width:48ch;line-height:1.6}
+
+/* ---------- tenants ---------- */
+.tenants{padding:clamp(90px,11vw,150px) 0}
+.tenants .frame{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.tenants h2{grid-column:1/span 4;font:500 clamp(1.7rem,3vw,2.5rem)/1.1 var(--display);letter-spacing:-.03em;max-width:12ch}
+.tenant-list{grid-column:6/span 7;list-style:none;border-top:1px solid var(--slate)}
+.tenant-list li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;padding:24px 0;border-bottom:1px solid var(--rule)}
+.tenant-list h3{font-size:1.15rem;font-weight:500}
+.tenant-list p{color:var(--slate-soft);font-size:1.02rem;max-width:40ch}
+
+/* ---------- leasing ---------- */
+.leasing{padding:clamp(80px,10vw,140px) 0;background:var(--snow);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.leasing h2{font:500 clamp(1.7rem,3vw,2.5rem)/1.1 var(--display);letter-spacing:-.03em;max-width:18ch}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:60px;counter-reset:step}
+.steps li{counter-increment:step;padding:0 28px 0 0;position:relative}
+.steps li::before{content:counter(step);display:block;font:400 3.4rem/1 var(--display);color:var(--frost-deep);margin-bottom:22px}
+.steps li::after{content:"";position:absolute;top:1.7rem;left:3.2rem;right:16px;height:1px;background:var(--rule)}
+.steps li:last-child::after{display:none}
+.steps h3{font-size:1.15rem;font-weight:500;margin-bottom:8px}
+.steps p{color:var(--slate-soft);font-size:1rem;max-width:28ch}
+
+/* ---------- region ---------- */
+.region{padding:clamp(90px,11vw,150px) 0}
+.region .frame{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:start}
+.region h2{grid-column:1/span 5;font:500 clamp(1.7rem,3vw,2.5rem)/1.1 var(--display);letter-spacing:-.03em}
+.region-text{grid-column:7/span 6}
+.region-text p{color:var(--slate-soft);max-width:48ch}
+.markets{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--slate)}
+.markets div{padding:20px 20px 0 0}
+.markets h3{font:500 1.3rem/1.2 var(--display);letter-spacing:-.02em}
+.markets p{margin-top:6px;font-size:.98rem}
+
+/* ---------- contact ---------- */
+.contact{background:var(--slate);color:var(--glacier);padding:clamp(90px,12vw,170px) 0 clamp(60px,7vw,90px)}
+.contact h2{font:500 clamp(2rem,4.6vw,4rem)/1.04 var(--display);letter-spacing:-.035em;max-width:16ch}
+.contact p{margin-top:26px;max-width:50ch;color:var(--frost);font-size:1.15rem}
+.mail{display:inline-block;margin-top:48px;font:400 clamp(1.25rem,3.2vw,2.6rem)/1.2 var(--display);letter-spacing:-.03em;color:var(--glacier);text-decoration:none;border-bottom:1px solid var(--aport);padding-bottom:8px;word-break:break-word}
+.mail:hover{border-bottom-color:var(--glacier)}
+.legal{margin-top:110px;padding-top:28px;border-top:1px solid rgba(238,242,241,.18);display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:.9rem;color:rgba(238,242,241,.6);line-height:1.7}
+.legal a{color:rgba(238,242,241,.85)}
+
+/* ---------- responsive ---------- */
+@media (max-width:960px){
+  .statement p,.statement p+p,.side-title,.building-head h2,.building-head .status,.apple,.interlude blockquote,.tenants h2,.tenant-list,.region h2,.region-text{grid-column:1/-1}
+  .side-title{padding-top:0}
+  .apple svg{max-width:180px}
+  .specs{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr;row-gap:48px}
+  .steps li:nth-child(2)::after{display:none}
+}
+@media (max-width:640px){
+  .menu a{display:none}
+  .langs{border-left:0;padding-left:0}
+  .tenant-list li{grid-template-columns:1fr;gap:6px}
+  .specs,.steps,.markets{grid-template-columns:1fr}
+  .steps li::after{display:none}
+  .peak-note{display:none}
+  .hero h1{max-width:9ch}
+  .hero{min-height:auto;padding-bottom:230px}
+  .hero-copy{padding-bottom:20px}
+  .ridge{height:250px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Kazakh: Unbounded has no ә ғ қ ң ө ұ ү һ, so Kazakh text uses Montserrat, which has them all */
+html[lang="kk"]{--display:"Montserrat",system-ui,sans-serif}
+html[lang="kk"] h1,html[lang="kk"] h2,html[lang="kk"] .mail{font-weight:600}
+html[lang="kk"] .mark{font-family:"Unbounded",system-ui,sans-serif;font-weight:500}
+html[lang="kk"] .hero h1{font-size:clamp(2.3rem,5.4vw,4.9rem);letter-spacing:-.03em}
+
+/* dynamic layer */
+.snow{position:absolute;inset:0;z-index:1;pointer-events:none}
+.zone-hit{cursor:pointer}
+.zone-hl{fill:none;stroke:var(--aport);stroke-width:2.5;opacity:0;transition:opacity .35s ease}
+.zone-hl.on{opacity:1}
+.zones-ui{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:30px;align-items:start}
+.zone-tabs{grid-column:1/span 6;display:flex;flex-wrap:wrap;gap:10px}
+.zone-tabs button{font:500 .95rem/1 var(--body);color:var(--slate);background:transparent;border:1px solid var(--rule);padding:12px 16px;border-radius:3px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.zone-tabs button:hover{border-color:var(--slate)}
+.zone-tabs button[aria-selected="true"]{background:var(--slate);border-color:var(--slate);color:var(--glacier)}
+.zone-info{grid-column:7/span 6;min-height:4.8em}
+.zone-info p{font-size:1.08rem;max-width:52ch}
+.zone-info p[hidden]{display:none}
+.steps li::after{transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.3,.1,.2,1)}
+.steps.in li::after{transform:scaleX(1)}
+.steps.in li:nth-child(2)::after{transition-delay:.25s}
+.steps.in li:nth-child(3)::after{transition-delay:.5s}
+.steps li::before{transition:color .6s ease}
+.steps:not(.in) li::before{color:var(--rule)}
+.steps.in li:nth-child(2)::before{transition-delay:.25s}
+.steps.in li:nth-child(3)::before{transition-delay:.5s}
+.steps.in li:nth-child(4)::before{transition-delay:.75s}
+.star{animation:twinkle 4s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.25}}
+@media (max-width:960px){.zone-tabs,.zone-info{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){.star{animation:none}.steps li::after{transform:none;transition:none}.steps:not(.in) li::before{color:var(--frost-deep)}.zone-hl{transition:none}}
+
+/* headline rise */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.w>span{display:inline-block}
+.rise .w>span{transform:translateY(110%);animation:rise 1s cubic-bezier(.2,.75,.1,1) forwards;animation-delay:calc(var(--i)*75ms + 150ms)}
+@keyframes rise{to{transform:none}}
+
+/* step into the cold */
+.descent{position:relative;height:340vh;--bg:#f1ead8;--fg:#26363e;--frost:0}
+.descent-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg);color:var(--fg);display:flex;align-items:center;transition:color .6s ease}
+.frost-edge{position:absolute;inset:0;pointer-events:none;opacity:var(--frost);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cg stroke='white' stroke-width='1' stroke-linecap='round' fill='none'%3E%3Cg transform='translate%2840 52%29 rotate%288%29' opacity='0.9'%3E%3Cpath d='M0 -11V11M-9.5 -5.5L9.5 5.5M-9.5 5.5L9.5 -5.5M0 -11l-2.8 2.8M0 -11l2.8 2.8M0 11l-2.8 -2.8M0 11l2.8 -2.8'/%3E%3C/g%3E%3Cg transform='translate%28170 30%29 rotate%2825%29' opacity='0.6'%3E%3Cpath d='M0 -6V6M-5.2 -3.0L5.2 3.0M-5.2 3.0L5.2 -3.0M0 -6l-1.5 1.5M0 -6l1.5 1.5M0 6l-1.5 -1.5M0 6l1.5 -1.5'/%3E%3C/g%3E%3Cg transform='translate%28214 140%29 rotate%28-12%29' opacity='0.85'%3E%3Cpath d='M0 -14V14M-12.1 -7.0L12.1 7.0M-12.1 7.0L12.1 -7.0M0 -14l-3.5 3.5M0 -14l3.5 3.5M0 14l-3.5 -3.5M0 14l3.5 -3.5'/%3E%3C/g%3E%3Cg transform='translate%2896 170%29 rotate%2840%29' opacity='0.55'%3E%3Cpath d='M0 -7V7M-6.1 -3.5L6.1 3.5M-6.1 3.5L6.1 -3.5M0 -7l-1.8 1.8M0 -7l1.8 1.8M0 7l-1.8 -1.8M0 7l1.8 -1.8'/%3E%3C/g%3E%3Cg transform='translate%28140 232%29 rotate%2815%29' opacity='0.75'%3E%3Cpath d='M0 -10V10M-8.7 -5.0L8.7 5.0M-8.7 5.0L8.7 -5.0M0 -10l-2.5 2.5M0 -10l2.5 2.5M0 10l-2.5 -2.5M0 10l2.5 -2.5'/%3E%3C/g%3E%3Cg transform='translate%2818 214%29 rotate%28-20%29' opacity='0.5'%3E%3Cpath d='M0 -5V5M-4.3 -2.5L4.3 2.5M-4.3 2.5L4.3 -2.5M0 -5l-1.2 1.2M0 -5l1.2 1.2M0 5l-1.2 -1.2M0 5l1.2 -1.2'/%3E%3C/g%3E%3Cg transform='translate%28122 96%29 rotate%280%29' opacity='0.4'%3E%3Cpath d='M0 -4V4M-3.5 -2.0L3.5 2.0M-3.5 2.0L3.5 -2.0M0 -4l-1.0 1.0M0 -4l1.0 1.0M0 4l-1.0 -1.0M0 4l1.0 -1.0'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-image:radial-gradient(ellipse at center,transparent 58%,#000 96%);mask-image:radial-gradient(ellipse at center,transparent 58%,#000 96%);
+  box-shadow:inset 0 0 180px rgba(255,255,255,.45)}
+.descent-inner{position:relative;width:100%;display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:center}
+.descent-hint{grid-column:1/-1;font-size:.95rem;opacity:.7;margin-bottom:8px}
+.temp-read{grid-column:1/span 7;font:500 clamp(5.5rem,17vw,15rem)/.9 var(--display);letter-spacing:-.06em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.temp-read .deg{font-size:.32em;letter-spacing:-.02em;vertical-align:.95em;margin-left:.08em;opacity:.8}
+.stage-text{grid-column:8/span 4;position:relative;min-height:12em}
+.stage{position:absolute;inset:0 auto auto 0;opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+.stage.on{opacity:1;transform:none}
+.stage h3{font:500 clamp(1.3rem,2vw,1.7rem)/1.2 var(--display);letter-spacing:-.02em;margin-bottom:12px}
+.stage p{font-size:1.08rem;opacity:.85;max-width:34ch}
+.scale{grid-column:12/span 1;justify-self:end;position:relative;height:min(62vh,520px);width:56px}
+.scale::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:1px;background:currentColor;opacity:.35}
+.tick{position:absolute;left:0;font-size:.78rem;opacity:.75;white-space:nowrap;transform:translateY(-50%);padding-left:20px}
+.tick::before{content:"";position:absolute;left:3px;top:50%;width:11px;height:1px;background:currentColor}
+.dot{position:absolute;left:3px;width:11px;height:11px;border-radius:50%;background:var(--aport);transform:translateY(-50%);box-shadow:0 0 0 5px rgba(168,50,43,.18)}
+@media (max-width:960px){
+  .temp-read{grid-column:1/-1}
+  .stage-text{grid-column:1/span 10;min-height:9em}
+  .scale{grid-column:11/span 2;position:absolute;right:0;top:50%;transform:translateY(-50%);height:46vh}
+}
+@media (max-width:640px){.scale{display:none}.stage-text{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){.rise .w>span{animation:none;transform:none}.stage{transition:none}}
+
+/* top thermometer line */
+.heatline{position:fixed;left:0;right:0;top:0;height:3px;z-index:20;background:linear-gradient(90deg,#c4ad74,#a7c3cc 55%,#26363e);transform-origin:left;transform:scaleX(0);pointer-events:none}
+/* live temperature */
+.live{position:absolute;right:var(--gutter);top:calc(clamp(130px,18vh,190px) + 14px);border-left:1px solid var(--rule);padding-left:18px;display:grid;grid-template-columns:auto auto;gap:10px 22px;align-items:baseline;font-size:.88rem;color:var(--slate-soft)}
+.live[hidden]{display:none}
+.live-spacer{float:right;width:0;height:0}
+.live-row{display:contents}
+.live-row span{display:flex;align-items:center;gap:8px}
+.live b{text-align:right;font:500 1.35rem/1 var(--display);letter-spacing:-.03em;color:var(--slate);font-variant-numeric:tabular-nums}
+.pulse{width:7px;height:7px;border-radius:50%;background:#3f8f6b;box-shadow:0 0 0 0 rgba(63,143,107,.5);animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(63,143,107,0)}100%{box-shadow:0 0 0 0 rgba(63,143,107,0)}}
+/* statement fills in */
+.fill .w2{opacity:.16;transition:opacity .35s ease}
+.fill .w2.lit{opacity:1}
+/* magnetic button */
+.button{transition:background .2s,transform .35s cubic-bezier(.2,.7,.2,1);will-change:transform}
+@media (max-width:960px){.live{position:static;margin-top:34px;justify-content:start}.live-spacer{display:none}}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none}.fill .w2{opacity:1}.heatline{display:none}}
+
+/* living warehouse */
+.air path{stroke:#ffffff;stroke-width:1.4;fill:none;stroke-linecap:round;stroke-dasharray:3 9;opacity:.85;animation:air 2.6s linear infinite;animation-play-state:paused}
+.air.chill path{stroke:#7fa3af;opacity:.7;animation-duration:3.4s}
+.alive .air path{animation-play-state:running}
+@keyframes air{to{stroke-dashoffset:-48}}
+#truck{transform:translateX(260px);transition:transform 2.2s cubic-bezier(.22,.8,.2,1)}
+.arrived #truck{transform:none}
+/* tenant temperature strips */
+.tenant-list li{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 132px;align-items:start;transition:background .3s}
+.strip{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding-top:6px}
+.strip span{display:block;font-size:.72rem;color:var(--slate-soft);padding-top:6px;border-top:3px solid var(--rule);transition:border-color .4s,color .4s}
+.strip span.on{border-top-color:var(--frost-deep)}
+.strip span.on.fz{border-top-color:#4f7684}
+.tenant-list li:hover .strip span.on,.tenant-list li:focus-within .strip span.on{color:var(--slate)}
+.tenant-list li:hover .strip span.on.fz{border-top-color:#26363e}
+.tenant-list li:hover .strip span.on.ch{border-top-color:#5f8f9c}
+/* copy email */
+.mail-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:20px 28px;margin-top:48px}
+.mail-row .mail{margin-top:0}
+.copy{all:unset;cursor:pointer;font-size:.95rem;color:var(--frost);border-bottom:1px solid rgba(167,195,204,.4);padding-bottom:3px}
+.copy:hover{color:var(--glacier);border-bottom-color:var(--glacier)}
+.copy:focus-visible{outline:2px solid var(--aport);outline-offset:4px}
+@media (max-width:640px){.tenant-list li{grid-template-columns:1fr}.strip{max-width:180px}}
+@media (prefers-reduced-motion:reduce){.air path{animation:none}#truck{transform:none;transition:none}}
+/* storage request form */
+.ask{display:grid;grid-template-columns:1fr 1fr;gap:26px 28px;max-width:860px;margin-top:56px}
+.ask .full{grid-column:1/-1}
+.ask label{display:block;font-size:.95rem;color:var(--frost);margin-bottom:8px}
+.ask input:not([type=checkbox]),.ask select,.ask textarea{width:100%;font:inherit;font-size:1.05rem;color:var(--glacier);background:rgba(238,242,241,.06);border:1px solid rgba(167,195,204,.45);border-radius:3px;padding:13px 14px;min-height:52px}
+.ask select{appearance:none;-webkit-appearance:none;padding-right:42px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' fill='none' stroke='%23a7c3cc' stroke-width='1.5'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+.ask select option{color:#26363e;background:#fff}
+.ask textarea{min-height:104px;resize:vertical;display:block}
+.ask input:focus,.ask select:focus,.ask textarea:focus{outline:2px solid var(--frost);outline-offset:1px}
+.ask [aria-invalid=true]{border-color:#f0a79f;box-shadow:0 0 0 1px #f0a79f}
+.ask .agree{display:flex;gap:12px;align-items:flex-start;color:var(--glacier);margin:0;cursor:pointer}
+.ask .agree input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--aport)}
+.ask .button{border:0;font:500 1.05rem/1.3 var(--body);cursor:pointer;justify-self:start}
+.ask .button[disabled]{opacity:.6;cursor:default}
+.ask .trap{position:absolute;left:-9999px}
+.contact .ask-msg{margin:0;max-width:none;font-size:1.05rem;color:var(--glacier);min-height:1.6em}
+.contact .ask-msg.bad{color:#f6bcb5}
+.ask details{font-size:.95rem;color:var(--frost)}
+.ask summary{cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.contact .ask details p{font-size:.95rem;margin-top:12px;max-width:70ch}
+.ask[hidden]{display:none}
+.sent{max-width:860px;margin-top:56px;padding:clamp(28px,4vw,48px);background:var(--glacier);color:var(--slate);border-radius:3px;outline:none}
+.sent svg{display:block;width:56px;height:56px;margin-bottom:22px}
+.sent circle,.sent path{fill:none;stroke:var(--aport);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.sent path{stroke-dasharray:32;animation:tick .5s .15s ease-out both}
+@keyframes tick{from{stroke-dashoffset:32}to{stroke-dashoffset:0}}
+.sent h3{font:500 clamp(1.4rem,2.6vw,2.1rem)/1.2 var(--display);letter-spacing:-.025em}
+.contact .sent p{color:var(--slate);margin-top:14px;font-size:1.1rem;max-width:52ch;overflow-wrap:anywhere}
+.sent button{all:unset;cursor:pointer;margin-top:26px;color:var(--slate);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.sent button:focus-visible{outline:2px solid var(--aport);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){.sent path{animation:none}}
+.contact .or{margin-top:64px;font-size:1rem}
+.or+.mail-row{margin-top:14px}
+@media (max-width:640px){.ask{grid-template-columns:1fr}}
+/* small screens: languages next to the logo, page links in their own row below */
+@media (max-width:900px){
+  .top .frame{display:block;position:relative;padding-top:24px}
+  .menu{display:flex;justify-content:space-between;gap:14px;margin-top:14px;border-top:1px solid var(--rule)}
+  .menu a{display:block;padding:14px 0;color:var(--slate);font-size:.98rem;white-space:nowrap}
+  .langs{position:absolute;right:var(--gutter);top:24px;height:26px;align-items:center;border-left:0;padding-left:0}
+  .langs button{padding:6px 0}
+  .hero-copy{padding-top:clamp(158px,21vh,200px)}
+}
+.langs i{font-style:normal}
+@media (max-width:520px){.langs i{display:none}.langs{gap:16px}}
+@media (max-width:380px){.menu{gap:10px}.menu a{font-size:.88rem}}
+@media (max-width:440px){:lang(kk) .menu{gap:8px}:lang(kk) .menu a{font-size:clamp(.72rem,3.5vw,.95rem)}}
 </style>
-<style>
-/* Layout: airy light page, a hero with a schematic tower elevation, one narrow reading column, thin rules, brass accent in small details only. */
-:root {
-  --bg: #ffffff;
-  --fg: #12161d;
-  --muted: #5b6372;
-  --rule: #e2e5ea;
-  --accent: #9a7b4f;
-  --band: #f3f5f8;
-  --sky-a: #e9eef5;
-  --sky-b: #fbf8f3;
-  --skyline: #d5dde8;
-  --glass: rgba(255,255,255,0.78);
-  --b32: #9a7b4f;
-  --b28: #1c3556;
-  --b23: #3a5a85;
-  --b17: #7d97b8;
-  --b14: #8fb0a6;
-  --b12: #c9d0dc;
-  --b6: #b5bfce;
-  --b2: #a0acbf;
-  --b1: #8c9ab0;
-  --line: #ffffff;
-  --btn-bg: #12161d;
-  --btn-fg: #ffffff;
-  --field: #ffffff;
-  --font: "Poppins", "Helvetica Neue", Arial, sans-serif;
-  --font-ar: "Noto Naskh Arabic", "Geeza Pro", serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg:#0e1218; --fg:#eef0f3; --muted:#a3abb8; --rule:#262c36; --accent:#c9a975; --band:#141a22;
-    --sky-a:#18202b; --sky-b:#0e1218; --skyline:#202a38; --glass:rgba(14,18,24,0.72); --b32:#c9a975; --b28:#6f93c4; --b23:#4f739f; --b17:#38557b; --b14:#3f6a60; --b12:#2b3442; --b6:#323d4e; --b2:#3a475a; --b1:#44536a; --line:#0e1218;
-    --btn-bg:#eef0f3; --btn-fg:#0e1218; --field:#141a22; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg:#0e1218; --fg:#eef0f3; --muted:#a3abb8; --rule:#262c36; --accent:#c9a975; --band:#141a22;
-  --sky-a:#18202b; --sky-b:#0e1218; --skyline:#202a38; --glass:rgba(14,18,24,0.72); --b32:#c9a975; --b28:#6f93c4; --b23:#4f739f; --b17:#38557b; --b14:#3f6a60; --b12:#2b3442; --b6:#323d4e; --b2:#3a475a; --b1:#44536a; --line:#0e1218;
-  --btn-bg:#eef0f3; --btn-fg:#0e1218; --field:#141a22; color-scheme: dark;
-}
+</head>
+<body>
 
-* { box-sizing: border-box; }
-body { background: var(--bg); color: var(--fg); font-family: var(--font); font-weight: 300; font-size: 17px; line-height: 1.7; padding-inline: 20px; }
-a { color: inherit; }
-.wrap { max-width: 1120px; margin-inline: auto; }
-.col { max-width: 700px; margin-inline: auto; }
-
-header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; padding-block: 18px; }
-.brand { font-size: 26px; font-weight: 400; letter-spacing: -0.01em; text-decoration: none; }
-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; font-size: 15px; }
-nav a { text-decoration: none; padding-bottom: 2px; border-bottom: 1px solid transparent; }
-nav a:hover, nav a:focus-visible { border-bottom-color: var(--fg); outline: none; }
-nav a.pill { background: var(--btn-bg); color: var(--btn-fg); padding: 8px 18px; border-radius: 999px; border: 0; }
-nav a.pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-
-.hero { position: relative; overflow: hidden; background: linear-gradient(180deg, var(--sky-a) 0%, var(--sky-b) 100%); border-block: 1px solid var(--rule); margin-inline: -20px; padding: 88px 20px 120px; }
-.hero-media { position: absolute; inset: 0; z-index: 0; display: none; }
-.hero.has-media .hero-media { display: block; }
-.hero-media img, .hero-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-
-.hero-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,12,22,.66) 0%, rgba(8,12,22,.34) 38%, rgba(8,12,22,.04) 62%); }
-.skyline { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 110px; z-index: 0; }
-.skyline rect { fill: var(--skyline); }
-.hero.has-media .skyline { display: none; }
-.hero-inner { position: relative; z-index: 1; max-width: 1120px; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 40px; align-items: center; }
-.badge { position: absolute; right: 20px; bottom: 14px; z-index: 2; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #fff; opacity: .85; display: none; }
-.hero.has-media .badge { display: block; }
-.hero.has-media h1, .hero.has-media .where, .hero.has-media .sub { color: #fff; }
-.hero.has-media .ar { color: #e6cfa6; }
-.hero.has-media .cta { background: #fff; color: #12161d; }
-.hero.has-media { min-height: min(92vh, 900px); display: flex; align-items: center; }
-.hero.has-media .hero-inner { width: 100%; grid-template-columns: 1fr; }
-.hero.has-media .ar { text-align: left; }
-.where { font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin: 0 0 20px; font-weight: 400; }
-h1 { margin: 0; font-weight: 200; font-size: clamp(52px, 9vw, 120px); line-height: 1.02; letter-spacing: -0.03em; }
-.ar { font-family: var(--font-ar); color: var(--accent); font-size: clamp(30px, 4vw, 44px); line-height: 1.3; margin: 10px 0 26px; }
-.hero p.sub { font-size: 20px; max-width: 30ch; margin: 0 0 30px; font-weight: 300; }
-.cta { display: inline-block; background: var(--btn-bg); color: var(--btn-fg); text-decoration: none; padding: 13px 26px; border-radius: 999px; font-weight: 400; font-size: 15px; }
-.cta:hover { opacity: 0.88; }
-.cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.tower-fig { margin: 0; justify-self: center; width: 100%; max-width: 380px; }
-.tower-fig svg { width: 100%; height: auto; display: block; }
-.tower-fig figcaption { font-size: 12px; color: var(--muted); text-align: center; margin-top: 10px; letter-spacing: 0.04em; }
-.tower-fig .bnd { transition: opacity .2s; }
-.tower-fig.dim .bnd { opacity: 0.28; }
-.tower-fig.dim .bnd.on { opacity: 1; }
-.tower-fig text { font-family: var(--font); font-size: 11px; fill: var(--muted); }
-
-.gallery-wrap { max-width: 1120px; margin-inline: auto; }
-.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
-.gallery figure { margin: 0; }
-.gallery img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; background: var(--band); }
-.gallery figcaption { font-size: 12px; color: var(--muted); letter-spacing: .04em; margin-top: 8px; }
-.gallery figcaption i { font-style: normal; opacity: .8; }
-section { padding-block: 80px 0; scroll-margin-top: 16px; }
-.lead { font-size: 26px; font-weight: 300; line-height: 1.45; letter-spacing: -0.015em; margin: 0 0 28px; text-wrap: balance; }
-p { margin: 0 0 20px; }
-h2 { font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 500; color: var(--muted); margin: 0 0 24px; }
-
-.vis{list-style:none;margin:8px 0 0;padding:0}.vis li{padding:14px 0;border-top:1px solid var(--rule)}.vis b{font-weight:500;display:block}.vis span{color:var(--muted)}h3.sub{font-size:13px;letter-spacing:0.16em;text-transform:uppercase;font-weight:500;color:var(--muted);margin:44px 0 16px}
-.facts { display: flex; flex-wrap: wrap; gap: 8px 44px; margin: 36px 0 0; padding: 0; list-style: none; }
-.facts li { padding-top: 12px; border-top: 1px solid var(--accent); min-width: 120px; }
-.facts b { display: block; font-weight: 400; font-size: 24px; line-height: 1.3; }
-.facts span { color: var(--muted); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; }
-
-.prog { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 56px; align-items: start; max-width: 1040px; margin-inline: auto; }
-.prog .tower-fig { position: sticky; top: 24px; justify-self: end; max-width: 420px; }
-.table-wrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; }
-caption { text-align: left; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); padding-bottom: 14px; }
-th, td { text-align: left; padding: 16px 12px 16px 0; border-top: 1px solid var(--rule); vertical-align: baseline; font-weight: 300; }
-tbody tr:last-child td { border-bottom: 1px solid var(--rule); }
-tbody tr { cursor: default; }
-tbody tr:hover td { background: var(--band); }
-th { font-weight: 400; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
-td.lv { font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 500; white-space: nowrap; width: 110px; }
-td.use { font-weight: 400; }
-td.mode { text-align: right; color: var(--muted); font-size: 14px; padding-right: 8px; white-space: nowrap; }
-th:last-child { text-align: right; padding-right: 8px; }
-.note { font-size: 14px; color: var(--muted); margin-top: 16px; }
-
-.panel { background: var(--band); border: 1px solid var(--rule); border-radius: 6px; padding: 40px clamp(20px, 5vw, 44px); }
-form { display: grid; gap: 18px; margin-top: 28px; }
-.row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-label.f { display: grid; gap: 6px; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 400; }
-input[type="text"], input[type="email"], select { font: inherit; font-size: 16px; font-weight: 300; text-transform: none; letter-spacing: 0; color: var(--fg); background: var(--field); border: 1px solid var(--rule); border-radius: 4px; padding: 12px 14px; width: 100%; min-width: 0; }
-input:focus-visible, select:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.consent { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: var(--muted); line-height: 1.6; }
-.consent input { margin-top: 5px; width: 18px; height: 18px; flex: none; accent-color: var(--accent); }
-button.cta { border: 0; cursor: pointer; font-family: var(--font); justify-self: start; }
-#status { font-size: 14px; min-height: 1.6em; margin: 0; }
-#status.err { color: #b3402f; }
-
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 32px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--rule); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
-.foot-row a { text-transform: none; letter-spacing: 0.04em; font-size: 13px; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 4px; }
-.foot-row a:hover, .foot-row a:focus-visible { color: var(--fg); text-decoration-color: var(--accent); outline: none; }
-.ar-s { font-family: var(--font-ar); letter-spacing: 0; font-size: 14px; }
-.by { margin: 36px 0 22px; padding-top: 28px; border-top: 1px solid var(--rule); }
-.by .eyebrow { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); font-weight: 400; margin: 0 0 10px; }
-.by-name { font-size: clamp(30px, 5vw, 40px); font-weight: 400; letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 8px; }
-.by-line { color: var(--muted); margin: 0; }
-.visit { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 14px; margin-top: 8px; padding: 14px 26px; border: 1px solid var(--fg); border-radius: 999px; text-decoration: none; font-weight: 400; font-size: 15px; letter-spacing: 0.04em; color: var(--fg); isolation: isolate; transition: color .35s ease, border-color .35s ease; }
-.visit::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--accent); transform: translateY(101%); transition: transform .35s ease; }
-.visit svg { transition: transform .35s ease; }
-.visit:hover, .visit:focus-visible { color: #fff; border-color: var(--accent); outline: none; }
-.visit:hover::before, .visit:focus-visible::before { transform: translateY(0); }
-.visit:hover svg, .visit:focus-visible svg { transform: translateX(6px); }
-.visit:focus-visible { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 40%, transparent); }
-@media (prefers-reduced-motion: reduce) { .visit, .visit::before, .visit svg { transition: none; } }
-
-footer { margin-top: 100px; border-top: 1px solid var(--rule); padding-block: 32px 52px; font-size: 13px; line-height: 1.7; color: var(--muted); }
-
-@media (max-width: 820px) {
-  .hero { padding-block: 44px; }
-  .hero-inner { grid-template-columns: 1fr; gap: 36px; }
-  .tower-fig { max-width: 300px; }
-  .prog { grid-template-columns: 1fr; gap: 36px; }
-  .prog .tower-fig { position: static; justify-self: center; }
-  .hero-media::after { background: linear-gradient(180deg, rgba(8,12,22,.55), rgba(8,12,22,.35)); }
-  section { padding-block: 60px 0; }
-}
-@media (max-width: 520px) {
-  body { font-size: 16px; }
-  .row2 { grid-template-columns: 1fr; }
-  td.lv { width: 84px; }
-  .lead { font-size: 22px; }
-}
-@media (prefers-reduced-motion: reduce) { .tower-fig .bnd { transition: none; } }
-.visit.dl svg{transform:none}.visit.dl:hover svg,.visit.dl:focus-visible svg{transform:translateY(4px)}
-</style>
-
-<div class="wrap">
-  <header>
-    <a class="brand" href="#top">Burj Al Riyad</a>
-    <nav aria-label="Primary">
-      <a href="#project">Project</a>
-      <a href="#programme">Programme</a>
-      <a href="#location">Location</a>
-      <a href="#vision">Vision 2030</a>
-      <a href="#inquiries">Inquiries</a>
-      <a href="ar/" lang="ar" hreflang="ar" style="font-family:var(--font-ar)">العربية</a>
-      <a class="pill" href="#register">Register interest</a>
+<div class="heatline" id="heatline" aria-hidden="true"></div>
+<header class="top">
+  <div class="frame">
+    <a class="mark" href="#"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="26" height="26" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#a8322b"/><g><defs><clipPath id="hm"><polygon points="6,50.5 26,10.5 36,25 41.5,27 58,50.5"/></clipPath></defs><polygon points="6,50.5 26,10.5 36,25 41.5,27 58,50.5" fill="#ffffff"/><g clip-path="url(#hm)" fill="none" stroke="#a8322b" stroke-width="3.4"><path d="M-6,87.0 L26,23.0 L36,37.5 L41.5,39.5 L72,89.0"/><path d="M-6,97.0 L26,33.0 L36,47.5 L41.5,49.5 L72,99.0"/></g></g></svg><span>Kaganate</span></a>
+    <nav class="menu" aria-label="Main" data-i18n-aria="ar_nav">
+      <a href="#building" data-i18n="nav1">The building</a>
+      <a href="#tenants" data-i18n="nav2">Who it's for</a>
+      <a href="#leasing" data-i18n="nav3">Leasing</a>
+      <a href="#contact" data-i18n="nav4">Contact</a>
+      <span class="langs">
+        <button type="button" data-lang="ru" aria-pressed="true" aria-label="Русский">Рус<i>ский</i></button>
+        <button type="button" data-lang="kk" aria-pressed="false" aria-label="Қазақша">Қаз<i>ақша</i></button>
+        <button type="button" data-lang="en" aria-pressed="false" aria-label="English">Eng<i>lish</i></button>
+      </span>
     </nav>
-  </header>
-</div>
+  </div>
+</header>
 
-<div id="top" class="hero">
-  <div class="hero-media" aria-hidden="true"><video id="heroVideo" autoplay muted loop playsinline><source src="assets/hero.mp4" type="video/mp4"></video><img id="heroImg" src="tower.jpg" alt=""></div>
-  <svg class="skyline" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="70" width="43" height="40"/><rect x="46" y="48" width="35" height="62"/><rect x="84" y="76" width="47" height="34"/><rect x="134" y="32" width="27" height="78"/><rect x="164" y="60" width="53" height="50"/><rect x="220" y="80" width="37" height="30"/><rect x="260" y="44" width="31" height="66"/><rect x="294" y="66" width="57" height="44"/><rect x="354" y="26" width="33" height="84"/><rect x="390" y="72" width="49" height="38"/><rect x="442" y="52" width="41" height="58"/><rect x="486" y="82" width="67" height="28"/><rect x="556" y="38" width="35" height="72"/><rect x="594" y="64" width="47" height="46"/><rect x="644" y="74" width="31" height="36"/><rect x="678" y="46" width="53" height="64"/><rect x="734" y="70" width="43" height="40"/><rect x="780" y="30" width="37" height="80"/><rect x="820" y="76" width="57" height="34"/><rect x="880" y="52" width="35" height="58"/><rect x="918" y="66" width="49" height="44"/><rect x="970" y="40" width="41" height="70"/><rect x="1014" y="72" width="53" height="38"/><rect x="1070" y="50" width="33" height="60"/><rect x="1106" y="78" width="47" height="32"/><rect x="1156" y="60" width="41" height="50"/></svg>
-  <span class="badge">Artist's impression</span>
-  <div class="hero-inner">
-    <div>
-      <p class="where">Riyadh · Kingdom of Saudi Arabia</p>
-      <h1>Burj<br>Al Riyad</h1>
-      <div class="ar" lang="ar" dir="rtl">برج الرياض</div>
-      <p class="sub">Where hospitality, tourism, medicine and education meet.</p>
-      <a class="cta" href="#register">Register your interest</a>
+<main>
+<section class="hero">
+  <div class="frame hero-copy">
+    <span class="live-spacer" id="liveSpacer" aria-hidden="true"></span>
+    <h1 data-i18n="h1">Cold storage at the foot of the Alatau.</h1>
+    <p class="lead" data-i18n="lead">We are building temperature-controlled warehouses in Almaty and Central Asia, and leasing them long-term to food, pharma and retail companies.</p>
+    <div class="actions">
+      <a class="button" href="#contact" data-i18n="cta">Ask about space</a>
+      <a class="quiet-link" href="#building" data-i18n="cta2">See the first building</a>
+    </div>
+    <div class="live" id="live" hidden aria-live="polite">
+      <div class="live-row"><span><i class="pulse" aria-hidden="true"></i><span data-i18n="lv1">Almaty now</span></span><b id="liveOut"></b></div>
+      <div class="live-row"><span data-i18n="lv2">In the freezer</span><b>−25 °C</b></div>
     </div>
   </div>
-</div>
+  <canvas class="snow" id="snow" aria-hidden="true"></canvas>
+  <div class="ridge" aria-hidden="true"><svg id="ridge" viewBox="0 0 1600 520" preserveAspectRatio="xMaxYMax slice"></svg></div>
+  <div class="peak-note" id="peakNote" aria-hidden="true" data-i18n="peak">Talgar peak, 4,973 m</div>
+</section>
 
-<div class="wrap">
-  <section id="project">
-    <div class="col">
-      <p class="lead">Teaching, health, work, residence and amenity, stacked on a single plot of Riyadh.</p>
-      <p>The scheme brings academic space, student housing, offices and serviced apartments into one building, with medical floors for diagnostics, rehabilitation, pharmacy and wellness below, dining in the middle, and a shared sky lobby with high dining at the top.</p>
-      <ul class="facts">
-        <li><b>In development</b><span>Status</span></li>
-        <li><b>42</b><span>Levels</span></li>
-        <li><b>Mixed use</b><span>Use</span></li>
-      </ul>
-      <a class="visit dl" href="Burj-Al-Riyad-Project-Brief.pdf" download style="margin-top:32px"><span>Download project brief (PDF)</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v13M6 12l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    </div>
-  </section>
+<section class="statement" id="about">
+  <div class="frame">
+    <h2 class="side-title" data-i18n="st_t">Why Kaganate</h2>
+    <p data-i18n="st_1">Almaty grew up among apple orchards. Its fruit, meat, milk and medicine all need the same thing between harvest and shelf: steady, reliable cold.</p>
+    <p data-i18n="st_2">Kaganate builds that cold. We design refrigerated warehouses together with the companies that will use them, build them to international standards, and own them for the long term, so our tenants can focus on moving goods rather than running buildings.</p>
+  </div>
+</section>
 
-  <section id="gallery" hidden>
-    <div class="gallery-wrap">
-      <div class="col"><h2>The building</h2></div>
-      <div class="gallery" id="gal">
-        <figure><img src="assets/lobby.jpg" alt="Sky lobby of the proposed tower"><figcaption>Sky lobby <i>· Artist's impression</i></figcaption></figure>
-        <figure><img src="assets/apartments.jpg" alt="Serviced apartment interior"><figcaption>Serviced apartment <i>· Artist's impression</i></figcaption></figure>
-        <figure><img src="assets/offices.jpg" alt="Office floor of the proposed tower"><figcaption>Office floor <i>· Artist's impression</i></figcaption></figure>
+<section class="descent" id="descent" aria-label="Inside the cold store" data-i18n-aria="ar_dc">
+  <div class="descent-sticky">
+    <div class="frost-edge" aria-hidden="true"></div>
+    <div class="frame descent-inner">
+      <p class="descent-hint" data-i18n="dc_hint">Scroll to step inside</p>
+      <div class="temp-read" aria-hidden="true"><span id="tempNum">+35</span><span class="deg">°C</span></div>
+      <div class="stage-text">
+        <div class="stage on" data-stage="0"><h3 data-i18n="dc1t">A hot July day in Almaty</h3><p data-i18n="dc1p">Summer heat is the enemy of fresh food and medicine.</p></div>
+        <div class="stage" data-stage="1"><h3 data-i18n="dc2t">Chilled room, +2…⁠+8 °C</h3><p data-i18n="dc2p">Dairy, fresh produce and pharmaceuticals stay stable, whatever the weather outside.</p></div>
+        <div class="stage" data-stage="2"><h3 data-i18n="dc3t">Frozen room, −25 °C</h3><p data-i18n="dc3p">Meat, fish and frozen goods stay frozen until the day they ship.</p></div>
+      </div>
+      <div class="scale" aria-hidden="true">
+        <span class="tick" style="top:0%">+35</span>
+        <span class="tick" style="top:45%">+8</span>
+        <span class="tick" style="top:55%">+2</span>
+        <span class="tick" style="top:100%">−25</span>
+        <span class="dot" id="tempDot" style="top:0%"></span>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="programme">
-    <div class="prog">
-      <div class="prog-main">
-      <h2>Programme</h2>
-      <div class="table-wrap">
-        <table id="stack">
-          <caption>The stack, indicative</caption>
-          <thead class="sr">
-            <tr><th scope="col">Levels</th><th scope="col">Use</th></tr>
-          </thead>
-          <tbody>
-            <tr data-b="41"><td class="lv">41–42</td><td class="use">Sky lobby, high dining and crown level</td></tr>
-            <tr data-b="34"><td class="lv">30–40</td><td class="use">Serviced apartments</td></tr>
-            <tr data-b="25"><td class="lv">25–29</td><td class="use">Offices</td></tr>
-            <tr data-b="22"><td class="lv">22–24</td><td class="use">Dining and sports</td></tr>
-            <tr data-b="14"><td class="lv">12–21</td><td class="use">Student housing or offices</td></tr>
-            <tr data-b="6"><td class="lv">6–11</td><td class="use">Academic floors</td></tr>
-            <tr data-b="2"><td class="lv">2–5</td><td class="use">Medical, diagnostics, rehabilitation, pharmacy and wellness</td></tr>
-            <tr data-b="1"><td class="lv">1</td><td class="use">Podium, lobby and café</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="note">Level allocations are indicative and subject to design development. Floors marked "or" can be configured for either use.</p>
-      </div>
-    <figure class="tower-fig" id="fig">
-      <svg viewBox="0 0 340 540" role="img" aria-label="Schematic elevation of the 42-level tower showing the proposed arrangement of uses">
-        <line x1="120" y1="10" x2="120" y2="40" stroke="var(--muted)" stroke-width="1.5"/>
-        <rect class="bnd" data-b="41" x="70" y="40" width="100" height="22" fill="var(--b32)"/>
-        <rect class="bnd" data-b="34" x="70" y="62" width="100" height="121" fill="var(--b28)"/>
-        <rect class="bnd" data-b="25" x="70" y="183" width="100" height="55" fill="var(--b17)"/>
-        <rect class="bnd" data-b="22" x="70" y="238" width="100" height="33" fill="var(--b12)"/>
-        <rect class="bnd" data-b="14" x="70" y="271" width="100" height="110" fill="var(--b14)"/>
-        <rect class="bnd" data-b="6" x="70" y="381" width="100" height="66" fill="var(--b6)"/>
-        <rect class="bnd" data-b="2" x="70" y="447" width="100" height="44" fill="var(--b2)"/>
-        <rect class="bnd" data-b="1" x="70" y="491" width="100" height="11" fill="var(--b1)"/>
-        <path d="M70 491H170M70 480H170M70 469H170M70 458H170M70 447H170M70 436H170M70 425H170M70 414H170M70 403H170M70 392H170M70 381H170M70 370H170M70 359H170M70 348H170M70 337H170M70 326H170M70 315H170M70 304H170M70 293H170M70 282H170M70 271H170M70 260H170M70 249H170M70 238H170M70 227H170M70 216H170M70 205H170M70 194H170M70 183H170M70 172H170M70 161H170M70 150H170M70 139H170M70 128H170M70 117H170M70 106H170M70 95H170M70 84H170M70 73H170M70 62H170M70 51H170" stroke="var(--line)" stroke-width="1" opacity="0.55"/>
-        <line x1="40" y1="502" x2="200" y2="502" stroke="var(--muted)" stroke-width="1"/>
-        <text x="62" y="55" text-anchor="end">41–42</text>
-        <text x="62" y="126" text-anchor="end">30–40</text>
-        <text x="62" y="214" text-anchor="end">25–29</text>
-        <text x="62" y="258" text-anchor="end">22–24</text>
-        <text x="62" y="330" text-anchor="end">12–21</text>
-        <text x="62" y="418" text-anchor="end">6–11</text>
-        <text x="62" y="473" text-anchor="end">2–5</text>
-        <text x="62" y="499" text-anchor="end">1</text>
-        <text x="180" y="55">Sky lobby, high dining</text>
-        <text x="180" y="126">Serviced apartments</text>
-        <text x="180" y="214">Offices</text>
-        <text x="180" y="258">Dining and sports</text>
-        <text x="180" y="330">Student housing or offices</text>
-        <text x="180" y="418">Academic floors</text>
-        <text x="180" y="473">Medical, diagnostics</text>
-        <text x="180" y="499">Podium, lobby, café</text>
+<section class="building" id="building">
+  <div class="frame">
+    <div class="building-head">
+      <h2 data-i18n="b_t">The first building: Almaty, phase one</h2>
+      <p class="status"><i aria-hidden="true"></i><span data-i18n="b_s">In development. Space for an anchor tenant is open for pre-lease.</span></p>
+    </div>
+
+    <figure class="section-drawing" aria-label="Cross-section of the Almaty cold store showing a frozen room, a chilled room and loading docks" data-i18n-aria="ar_fig">
+      <svg viewBox="0 0 1200 430" fill="none">
+        <!-- far mountains -->
+        <path d="M0 250 L90 205 L150 222 L240 160 L300 190 L380 120 L440 150 L520 95 L600 140 L660 112 L740 168 L820 130 L900 176 L980 150 L1060 190 L1140 172 L1200 196" stroke="#a7c3cc" stroke-width="1.2"/>
+        <path d="M380 120 L405 133 L420 128 L440 150 M520 95 L548 112 L566 106 L600 140 M660 112 L690 130 L700 126" stroke="#a7c3cc" stroke-width="1"/>
+        <!-- phase two (dashed) -->
+        <rect x="30" y="196" width="140" height="170" stroke="#56666d" stroke-dasharray="6 6"/>
+        <text x="46" y="292" class="t-small" font-size="15" data-i18n="d_p2">Second phase</text>
+        <!-- building shell -->
+        <path d="M170 366 V188 L640 168 L1010 184 V366" stroke="#26363e" stroke-width="2" fill="#f8faf9"/>
+        <!-- frozen room -->
+        <defs><pattern id="frost" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M15 9v12M9.8 12l10.4 6M9.8 18l10.4-6" stroke="#ffffff" stroke-opacity=".75" stroke-width="1" stroke-linecap="round"/></pattern>
+        <linearGradient id="coldfall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fa3af" stop-opacity=".75"/><stop offset="1" stop-color="#a7c3cc" stop-opacity=".45"/></linearGradient></defs>
+        <rect x="186" y="204" width="404" height="162" fill="url(#coldfall)"/>
+        <rect x="186" y="204" width="404" height="162" fill="url(#frost)" opacity=".55"/>
+        <!-- chilled room -->
+        <rect x="604" y="204" width="270" height="162" fill="#a7c3cc" fill-opacity=".25"/>
+        <!-- refrigeration units and air circulation -->
+        <rect x="528" y="207" width="54" height="13" fill="#eef2f1" stroke="#26363e" stroke-width="1"/>
+        <rect x="812" y="207" width="54" height="13" fill="#eef2f1" stroke="#26363e" stroke-width="1"/>
+        <g class="air">
+          <path d="M526 216 C470 214 380 214 300 220 C250 224 215 240 205 272"/>
+          <path d="M526 222 C462 232 420 246 400 278"/>
+          <path d="M526 228 C500 250 480 262 470 300"/>
+        </g>
+        <g class="air chill">
+          <path d="M810 216 C770 214 720 216 690 222 C660 228 640 244 634 268"/>
+          <path d="M810 224 C780 238 760 252 752 300"/>
+        </g>
+        <!-- racking -->
+        <g stroke="#26363e" stroke-opacity=".35">
+          <path d="M210 366 V250 M250 366 V250 M210 280 H250 M210 310 H250 M210 340 H250"/>
+          <path d="M290 366 V250 M330 366 V250 M290 280 H330 M290 310 H330 M290 340 H330"/>
+          <path d="M370 366 V250 M410 366 V250 M370 280 H410 M370 310 H410 M370 340 H410"/>
+          <path d="M630 366 V262 M666 366 V262 M630 290 H666 M630 318 H666 M630 344 H666"/>
+          <path d="M700 366 V262 M736 366 V262 M700 290 H736 M700 318 H736 M700 344 H736"/>
+        </g>
+        <text x="440" y="262" class="t-big" font-size="44">−25 °C</text>
+        <text x="440" y="292" font-size="16" data-i18n="d_fz">Frozen</text>
+        <text x="752" y="262" class="t-big" font-size="24">+2…+8 °C</text>
+        <text x="752" y="290" font-size="16" data-i18n="d_ch">Chilled</text>
+        <!-- dock corridor -->
+        <text x="886" y="330" class="t-small" font-size="13" data-i18n="d_dk">Loading</text>
+        <text x="886" y="347" class="t-small" font-size="13" data-i18n="d_dk2">docks</text>
+        <g stroke="#26363e">
+          <rect x="1010" y="276" width="14" height="74"/>
+          <path d="M1010 300 H1024 M1010 325 H1024"/>
+        </g>
+        <!-- truck -->
+        <g id="truck" stroke="#26363e" stroke-width="1.5">
+          <rect x="1030" y="282" width="118" height="68" fill="#f8faf9"/>
+          <path d="M1148 304 H1172 L1188 326 V350 H1148 Z" fill="#f8faf9"/>
+          <circle cx="1060" cy="356" r="10" fill="#eef2f1"/>
+          <circle cx="1166" cy="356" r="10" fill="#eef2f1"/>
+        </g>
+        <!-- ground: steppe -->
+        <path d="M0 366 H1200" stroke="#c4ad74" stroke-width="2"/>
+        <g stroke="#c4ad74" stroke-width="1">
+          <path d="M20 366 l4 -9 M26 366 l-2 -7 M92 366 l3 -8 M98 366 l-3 -6 M1196 366 l-3 -8 M1190 366 l2 -6 M1100 366 l-3 -7"/>
+        </g>
+        <!-- interactive highlights -->
+        <rect class="zone-hl" data-zone="frozen" x="183" y="201" width="410" height="168"/>
+        <rect class="zone-hl" data-zone="chilled" x="601" y="201" width="276" height="168"/>
+        <rect class="zone-hl" data-zone="docks" x="878" y="190" width="150" height="179"/>
+        <rect class="zone-hl" data-zone="p2" x="26" y="192" width="148" height="178"/>
+        <rect class="zone-hit" data-zone="frozen" x="186" y="204" width="404" height="162" fill="transparent"/>
+        <rect class="zone-hit" data-zone="chilled" x="604" y="204" width="270" height="162" fill="transparent"/>
+        <rect class="zone-hit" data-zone="docks" x="880" y="192" width="146" height="174" fill="transparent"/>
+        <rect class="zone-hit" data-zone="p2" x="30" y="196" width="140" height="170" fill="transparent"/>
+        <!-- dimension -->
+        <path d="M170 398 H1010 M170 390 V406 M1010 390 V406" stroke="#56666d"/>
+        <text x="520" y="424" class="t-small" font-size="15" data-i18n="d_dim">about 6,000 m² in phase one</text>
       </svg>
     </figure>
-    </div>
-  </section>
-
-  <section id="location">
-    <div class="col">
-      <h2>Location</h2>
-      <p>The site is in Riyadh, Kingdom of Saudi Arabia.</p>
-    </div>
-  </section>
-
-  <section id="vision">
-    <div class="col">
-      <h2>Vision 2030</h2>
-      <p>Burj Al Riyad is planned around four priorities of Saudi Vision 2030.</p>
-      <ul class="vis">
-        <li><b>Tourism</b><span>A public sky lobby and high dining, with serviced apartments for visitors.</span></li>
-        <li><b>Hospitality education</b><span>Academic floors and student housing beside working hospitality.</span></li>
-        <li><b>Healthcare access</b><span>Medical floors for diagnostics and rehabilitation in the city.</span></li>
-        <li><b>Grade A offices</b><span>Workspace for companies establishing regional headquarters (RHQ) in Riyadh.</span></li>
-      </ul>
-      <h3 class="sub">Sustainability</h3>
-      <p>The project is aligned with the Ten Principles of the UN Global Compact and supports three Sustainable Development Goals: SDG 4 on quality education, SDG 6 on clean water and sanitation, and SDG 11 on sustainable cities and communities.</p>
-      <p>Residents, students, patients and visitors will find clean water on every floor, step-free access throughout, and a building run efficiently. Those who build and operate it will work under fair labour standards, and the design will respect local values.</p>
-    </div>
-  </section>
-
-  <section id="register">
-    <div class="col">
-      <div class="panel">
-        <h2>Register your interest</h2>
-        <p class="lead" style="font-size:24px">Be the first to hear when information on Burj Al Riyad is released.</p>
-        <form id="reg" novalidate>
-          <div class="row2">
-            <label class="f" for="name">Full name<input type="text" id="name" name="name" autocomplete="name" required></label>
-            <label class="f" for="email">Email<input type="email" id="email" name="email" autocomplete="email" required></label>
-          </div>
-          <label class="f" for="topic">I am interested in
-            <select id="topic" name="topic" autocomplete="off">
-              <option value="" selected disabled>Select one</option>
-              <option>Offices</option>
-              <option>Serviced apartments</option>
-              <option>Student housing or pods</option>
-              <option>Academic partnership</option>
-              <option>Operator or tenant enquiry</option>
-              <option>Something else</option>
-            </select>
-          </label>
-          <label class="consent" for="consent"><input type="checkbox" id="consent" name="consent" required><span>I agree that Zerkin Capital Limited may use these details to contact me about Burj Al Riyad. I can withdraw this at any time by writing to Zerkin Capital.</span></label>
-          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-          <p class="note" style="font-size:13px;color:var(--muted);margin:0">Your details are used only to contact you about Burj Al Riyad and are handled on our behalf by our form provider, Formspree. See our <a href="privacy.html">privacy notice</a>.</p>
-          <button class="cta" type="submit">Register interest</button>
-          <p id="status" role="status" aria-live="polite"></p>
-        </form>
-        <div class="sent" id="sent" role="status" tabindex="-1" hidden>
-          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14.5 24.5l6.5 6.5 13-14"/></svg>
-          <p class="big">Thank you. Your registration has been received.</p>
-          <p>We will write to you at <strong id="sentTo" dir="ltr"></strong></p>
-          <button type="button" id="again">Register someone else</button>
-        </div>
+    <div class="zones-ui">
+      <div class="zone-tabs" role="tablist" aria-label="Facility zones" data-i18n-aria="ar_zt">
+        <button type="button" role="tab" data-zone="frozen" aria-selected="true" data-i18n="zt1">Frozen −25 °C</button>
+        <button type="button" role="tab" data-zone="chilled" aria-selected="false" data-i18n="zt2">Chilled +2…+8 °C</button>
+        <button type="button" role="tab" data-zone="docks" aria-selected="false" data-i18n="zt3">Loading docks</button>
+        <button type="button" role="tab" data-zone="p2" aria-selected="false" data-i18n="zt4">Second phase</button>
+      </div>
+      <div class="zone-info" aria-live="polite">
+        <p data-zone="frozen" data-i18n="zi1">Frozen room at −25 °C for meat, fish, frozen vegetables, ice cream and other deep-frozen goods.</p>
+        <p data-zone="chilled" hidden data-i18n="zi2">Chilled room at +2 to +8 °C for dairy, fresh produce and pharmaceuticals, with continuous temperature monitoring.</p>
+        <p data-zone="docks" hidden data-i18n="zi3">Loading docks, so goods move between truck and cold room without breaking the cold chain.</p>
+        <p data-zone="p2" hidden data-i18n="zi4">Second phase. The building is designed to be extended as tenant demand grows.</p>
       </div>
     </div>
-  </section>
 
-  <section id="inquiries">
-    <div class="col">
-      <h2>Inquiries</h2>
-      <p>Burj Al Riyad is being developed by Zerkin Capital Limited, London. Please send operator, academic partner and investor inquiries in writing to <a href="mailto:inquiries@burjalriyad.com">inquiries@burjalriyad.com</a>.</p>
-      <div class="by">
-        <p class="eyebrow">Developed and held by</p>
-        <p class="by-name">Zerkin Capital</p>
-        <p class="by-line">Developer and long-term owner of cold-chain, healthcare and education real estate.</p>
-      </div>
-      <a class="visit" href="https://zerkincapital.com" target="_blank" rel="noopener"><span>Zerkin Capital</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    </div>
-  </section>
+    <dl class="specs">
+      <div><dt data-i18n="s1t">Location</dt><dd data-i18n="s1d">Almaty region, Kazakhstan</dd></div>
+      <div><dt data-i18n="s2t">Size, phase one</dt><dd data-i18n="s2d">About 6,000 m²</dd></div>
+      <div><dt data-i18n="s3t">Temperature zones</dt><dd data-i18n="s3d">−25 °C and +2 to +8 °C</dd></div>
+      <div><dt data-i18n="s7t">Leasable area</dt><dd data-i18n="s7d">From 500 m²</dd></div>
+      <div><dt data-i18n="s8t">Operations</dt><dd data-i18n="s8d">Backup power, 24/7 security, on-site management</dd></div>
+      <div><dt data-i18n="s4t">Equipment</dt><dd data-i18n="s4d">Installed in 2027</dd></div>
+      <div><dt data-i18n="s5t">Growth</dt><dd data-i18n="s5d">Room for a second phase; build‑to‑suit on request</dd></div>
+      <div><dt data-i18n="s6t">Lease</dt><dd data-i18n="s6d">Long-term net lease</dd></div>
+      <div><dt data-i18n="s9t">Green standard</dt><dd data-i18n="s9d">Targeting IFC EDGE certification</dd></div>
+    </dl>
+  </div>
+</section>
 
-  <footer>
-    <div class="col">
-      Burj Al Riyad is a proposed development, and the plans shown here will keep evolving as the design develops. Level allocations and images are indicative. This page is for information only. It is not an offer to lease, rent, reserve or invest, and registering your interest does not commit you or us to anything.
+<section class="interlude" aria-label="Why cold matters" data-i18n-aria="ar_int">
+  <div class="frame">
+    <div class="apple" aria-hidden="true">
+      <svg viewBox="0 0 300 320" fill="none">
+        <path d="M150 92 C150 70 160 50 176 38" stroke="#c4ad74" stroke-width="3" stroke-linecap="round"/>
+        <path d="M160 70 C185 46 222 48 238 62 C214 86 182 88 160 70 Z" stroke="#a7c3cc" stroke-width="1.5"/>
+        <path d="M150 100 C120 78 62 82 46 136 C30 192 66 274 112 292 C130 300 140 290 150 290 C160 290 170 300 188 292 C234 274 270 192 254 136 C238 82 180 78 150 100 Z" stroke="#eef2f1" stroke-width="1.6"/>
+        <path d="M150 100 C138 140 136 220 150 290" stroke="#eef2f1" stroke-opacity=".25"/>
+        <path d="M112 120 C90 136 80 170 84 204" stroke="#a8322b" stroke-width="5" stroke-linecap="round"/>
+        <g stroke="#a7c3cc" stroke-opacity=".6">
+          <path d="M228 230 l12 0 M234 224 l0 12 M229.8 225.8 l8.4 8.4 M238.2 225.8 l-8.4 8.4"/>
+          <path d="M60 248 l9 0 M64.5 243.5 l0 9 M61.3 244.8 l6.4 6.4 M67.7 244.8 l-6.4 6.4"/>
+        </g>
+      </svg>
     </div>
-    <div class="foot-row">
-      <span>Burj Al Riyad · <span class="ar-s" lang="ar" dir="rtl">برج الرياض</span></span>
-      <a href="mailto:inquiries@burjalriyad.com">inquiries@burjalriyad.com</a>
-      <a href="anti-corruption.html">Anti-corruption statement</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="imprint.html">Imprint</a>
-      <span>© 2026 Zerkin Capital Limited</span>
+    <blockquote>
+      <p data-i18n="q1">An Aport apple picked in September can still be crisp in spring, if it never leaves the cold.</p>
+      <cite data-i18n="q2">The same is true of milk, meat and vaccines. A cold chain is only as strong as its weakest building, and Central Asia needs more good buildings.</cite>
+    </blockquote>
+  </div>
+</section>
+
+<section class="tenants" id="tenants">
+  <div class="frame">
+    <h2 data-i18n="tn_t">Built for the companies that feed the region</h2>
+    <ul class="tenant-list">
+      <li><h3 data-i18n="t1">Food and FMCG distributors</h3><p data-i18n="t1p">Frozen and chilled stock close to the city's shops and restaurants.</p><div class="strip" aria-hidden="true"><span class="fz on">−25 °C</span><span class="ch on">+2…+8 °C</span></div></li>
+      <li><h3 data-i18n="t2">Pharmaceutical companies</h3><p data-i18n="t2p">A steady +2 to +8 °C with continuous temperature records.</p><div class="strip" aria-hidden="true"><span class="fz">−25 °C</span><span class="ch on">+2…+8 °C</span></div></li>
+      <li><h3 data-i18n="t3">Retail chains</h3><p data-i18n="t3p">A regional hub for daily supermarket deliveries.</p><div class="strip" aria-hidden="true"><span class="fz on">−25 °C</span><span class="ch on">+2…+8 °C</span></div></li>
+      <li><h3 data-i18n="t4">Producers</h3><p data-i18n="t4p">Meat, dairy, fruit and vegetables kept from one season to the next.</p><div class="strip" aria-hidden="true"><span class="fz on">−25 °C</span><span class="ch on">+2…+8 °C</span></div></li>
+      <li><h3 data-i18n="t5">Logistics operators</h3><p data-i18n="t5p">Dedicated capacity to serve your own clients.</p><div class="strip" aria-hidden="true"><span class="fz on">−25 °C</span><span class="ch on">+2…+8 °C</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="leasing" id="leasing">
+  <div class="frame">
+    <h2 data-i18n="ls_t">How leasing with us works</h2>
+    <ol class="steps">
+      <li><h3 data-i18n="p1">Tell us what you need</h3><p data-i18n="p1p">Volumes, temperatures, location and the date you need to move in.</p></li>
+      <li><h3 data-i18n="p2">Sign a letter of intent</h3><p data-i18n="p2p">A non-binding letter reserves your space and shapes the design.</p></li>
+      <li><h3 data-i18n="p3">We design and build</h3><p data-i18n="p3p">We finance and deliver the building to your specification.</p></li>
+      <li><h3 data-i18n="p4">Move in</h3><p data-i18n="p4p">You operate under a long-term lease. We own and maintain the building.</p></li>
+    </ol>
+  </div>
+</section>
+
+
+</main>
+
+<footer class="contact" id="contact">
+  <div class="night" aria-hidden="true"><svg id="ridgeNight" viewBox="0 0 1600 200" preserveAspectRatio="xMidYMax slice"></svg></div>
+  <div class="frame">
+    <h2 data-i18n="ct_t">Need cold space in Almaty?</h2>
+    <p data-i18n="ct_p">Tell us how much space you need, at what temperature, and from when. We reply in writing with availability and terms.</p>
+    <form class="ask" id="ask" novalidate>
+      <div><label for="aCo" data-i18n="f_co">Company</label><input id="aCo" name="company" type="text" autocomplete="organization" required></div>
+      <div><label for="aNm" data-i18n="f_nm">Your name</label><input id="aNm" name="name" type="text" autocomplete="name" required></div>
+      <div><label for="aEm" data-i18n="f_em">Work email</label><input id="aEm" name="email" type="email" autocomplete="email" required></div>
+      <div><label for="aPh" data-i18n="f_ph">Phone or WhatsApp</label><input id="aPh" name="phone" type="tel" autocomplete="tel" required></div>
+      <div><label for="aSt" data-i18n="f_st">What storage do you need?</label><select id="aSt" name="storage" required><option value="" data-i18n="f_ch">Please choose</option><option value="Frozen, -25 C" data-i18n="f_o1">Frozen, −25 °C</option><option value="Chilled, +2 to +8 C" data-i18n="f_o2">Chilled, +2 to +8 °C</option><option value="Frozen and chilled" data-i18n="f_o3">Both</option><option value="Dry storage" data-i18n="f_o4">Dry storage</option><option value="Not sure yet" data-i18n="f_o5">Not sure yet</option></select></div>
+      <div><label for="aSz" data-i18n="f_sz">How much space? (m² or pallets)</label><input id="aSz" name="space" type="text" required></div>
+      <div><label for="aDt" data-i18n="f_dt">From when?</label><select id="aDt" name="start" required><option value="" data-i18n="f_ch">Please choose</option><option value="As soon as possible" data-i18n="f_d1">As soon as possible</option><option value="2027">2027</option><option value="2028">2028</option><option value="Later" data-i18n="f_d2">Later</option></select></div>
+      <div class="full"><label for="aMs" data-i18n="f_ms">Anything else? (optional)</label><textarea id="aMs" name="message" rows="3"></textarea></div>
+      <label class="agree full"><input type="checkbox" name="consent" value="yes" required><span data-i18n="f_ok">I agree that Zerkin Capital Limited may use these details to answer my request.</span></label>
+      <details class="full"><summary data-i18n="f_pt">How we use your details</summary><p data-i18n="f_pp">Your details are used only to answer your request. The company responsible is Zerkin Capital Limited, London. The form is processed for us by Formspree (USA). We keep your details until you withdraw your consent, at the latest 24 months after our last contact. You can ask to see, correct or delete them at any time: leasing@kaganate.com.</p></details>
+      <input class="trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="button" type="submit" data-i18n="f_go">Send request</button>
+      <p class="ask-msg full" id="askMsg" role="status" aria-live="polite"></p>
+    </form>
+    <div class="sent" id="askSent" role="status" tabindex="-1" hidden>
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14.5 24.5l6.5 6.5 13-14"/></svg>
+      <h3 data-i18n="f_s1">Thank you. We have received your request.</h3>
+      <p><span data-i18n="f_s2">We will get back to you by email:</span> <b id="askTo"></b></p>
+      <button type="button" id="askAgain" data-i18n="f_s3">Send another request</button>
     </div>
-  </footer>
-</div>
+    <p class="or" data-i18n="f_or">Or write to us:</p>
+    <div class="mail-row"><a class="mail" href="mailto:leasing@kaganate.com?subject=Kaganate%20cold%20storage">leasing@kaganate.com</a><button type="button" class="copy" id="copyMail" data-i18n="cp">Copy address</button></div>
+    <div class="legal">
+      <div data-i18n-html="lg1">Kaganate is a Zerkin Capital company.<br>Zerkin Capital Limited, company no. 17356581<br>71–75 Shelton Street, London WC2H 9JQ</div>
+      <div><a href="https://zerkincapital.com">zerkincapital.com</a><br>© <span id="yr"></span> Kaganate</div>
+    </div>
+  </div>
+</footer>
 
 <script>
-/* Set FORM_ENDPOINT to your form service URL (for example a Formspree endpoint) on the live site. */
-var FORM_ENDPOINT = "https://formspree.io/f/xrpeawyp";
+/* ---------- the Alatau, drawn as ridge lines ---------- */
+(function(){
+  const svg=document.getElementById("ridge");
+  const W=1600,H=520,LAYERS=20,STEP=4;
+  let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+  const ph=Array.from({length:8},()=>rnd()*Math.PI*2);
+  // main massif sits right of the headline; the left side stays low foothills
+  const peaks=[[.81,1,.04],[.74,.78,.038],[.875,.86,.04],[.935,.72,.045],[.995,.6,.05],[.67,.42,.05],[.59,.2,.07],[.45,.08,.09]];
+  const ridged=(v)=>1-Math.abs(Math.sin(v));
+  const profile=(u,t)=>{let h=0;for(const [c,a,w] of peaks){h+=a*Math.exp(-((u-c)**2)/(2*(w*(1+t*1.6))**2))}return h};
+  let maxP=0;for(let u=0;u<=1;u+=.002)maxP=Math.max(maxP,profile(u,0));
+  function height(x,layer){
+    const u=x/W, t=layer/LAYERS;
+    const h=profile(u,t)/maxP;
+    const crag=ridged(u*38+ph[0]+layer*.6)*.10+ridged(u*91+ph[1]-layer*.4)*.05+ridged(u*197+ph[2])*.02;
+    const roll=Math.sin(u*9+ph[3]+layer*.9)*.025+.03;
+    return Math.max(0,h*(1+crag*h)+roll)*Math.pow(1-t,1.25);
+  }
+  const mix=(a,b,t)=>{const pa=[1,3,5].map(i=>parseInt(a.substr(i,2),16)),pb=[1,3,5].map(i=>parseInt(b.substr(i,2),16));return "#"+pa.map((v,k)=>Math.round(v+(pb[k]-v)*t).toString(16).padStart(2,"0")).join("")};
+  let html='<defs><radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset=".55" stop-color="#ffffff" stop-opacity=".85"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs><circle cx="1185" cy="118" r="92" fill="url(#sun)"/><circle cx="1185" cy="118" r="44" fill="#ffffff" fill-opacity=".9"/>';
+  for(let i=0;i<LAYERS;i++){
+    const base=392+i*6.2, amp=285, t=i/(LAYERS-1);
+    const y0=(base-height(0,i)*amp).toFixed(1);
+    let p=`M-80 ${H+40} L-80 ${y0} L0 ${y0}`;
+    let yl=y0;
+    for(let x=STEP;x<=W;x+=STEP){yl=(base-height(x,i)*amp).toFixed(1);p+=` L${x} ${yl}`}
+    p+=` L${W+80} ${yl} L${W+80} ${H+40} Z`;
+    const op=(0.3+0.7*(1-t)).toFixed(2);
+    html+=`<path d="${p}" fill="${mix("#dbe6ea","#eef2f1",Math.pow(t,.7))}" stroke-opacity="${op}"/>`;
+  }
+  svg.innerHTML=html;
 
-(function () {
-  var fig = document.getElementById("fig");
-  var rects = fig.querySelectorAll(".bnd");
-  function show(id) {
-    fig.classList.add("dim");
-    rects.forEach(function (r) { r.classList.toggle("on", r.getAttribute("data-b") === id); });
+  // the same range at night, above the contact section
+  const night=document.getElementById("ridgeNight");
+  if(night){
+    let n="";
+    for(let k=0;k<28;k++){n+=`<circle class="star" style="animation-delay:${(rnd()*4).toFixed(2)}s" cx="${(rnd()*1600).toFixed(0)}" cy="${(10+rnd()*90).toFixed(0)}" r="${(0.6+rnd()*0.9).toFixed(1)}" fill="#eef2f1" fill-opacity="${(0.25+rnd()*0.45).toFixed(2)}"/>`}
+    const NL=9;
+    for(let i=0;i<NL;i++){
+      const base=168+i*5, amp=105;
+      let p=`M0 240 L0 ${(base-height(0,i*2)*amp).toFixed(1)}`;
+      for(let x=STEP;x<=W;x+=STEP){p+=` L${x} ${(base-height(x,i*2)*amp).toFixed(1)}`}
+      p+=` L${W} 240 Z`;
+      n+=`<path d="${p}" stroke-opacity="${(0.15+0.55*(1-i/NL)).toFixed(2)}"/>`;
+    }
+    night.innerHTML=n;
   }
-  function clear() {
-    fig.classList.remove("dim");
-    rects.forEach(function (r) { r.classList.remove("on"); });
-  }
-  document.querySelectorAll("#stack tbody tr").forEach(function (tr) {
-    var id = tr.getAttribute("data-b");
-    tr.addEventListener("mouseenter", function () { show(id); });
-    tr.addEventListener("mouseleave", clear);
-    tr.addEventListener("click", function (e) { e.stopPropagation(); show(id); });
-  });
-  rects.forEach(function (r) {
-    r.addEventListener("click", function (e) { e.stopPropagation(); show(r.getAttribute("data-b")); });
-  });
-  document.addEventListener("click", clear);
 
-  var form = document.getElementById("reg");
-  var status = document.getElementById("status");
-  function say(msg, isErr) { status.textContent = msg; status.className = isErr ? "err" : ""; }
-  var sent = document.getElementById("sent");
-  function done(mail) {
-    document.getElementById("sentTo").textContent = mail;
-    form.hidden = true; sent.hidden = false; sent.focus({ preventScroll: true });
-    sent.scrollIntoView({ block: "center" });
+  // place the peak note at the highest point of the back ridge
+  const note=document.getElementById("peakNote");
+  function placeNote(){
+    const back=svg.querySelector("path");
+    if(!back)return;
+    const len=back.getTotalLength();let best={y:1e9,x:0};
+    for(let s=0;s<len;s+=8){const pt=back.getPointAtLength(s);if(pt.y<best.y)best=pt}
+    const pt=svg.createSVGPoint();pt.x=best.x;pt.y=best.y;
+    const s=pt.matrixTransform(back.getScreenCTM()),r=svg.closest(".hero").getBoundingClientRect();
+    note.style.left=(s.x-r.left)+"px";note.style.top=(s.y-r.top-note.offsetHeight-3)+"px";
   }
-  document.getElementById("again").addEventListener("click", function () { sent.hidden = true; form.hidden = false; form.elements.name.focus(); });
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var name = form.elements.name.value.trim();
-    var email = form.elements.email.value.trim();
-    if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { say("Enter your name and a valid email address.", true); return; }
-    if (!form.elements.topic.value) { say("Please choose what you are interested in.", true); return; }
-    if (!form.elements.consent.checked) { say("Please tick the consent box so we can contact you.", true); return; }
-    if (!FORM_ENDPOINT) { say("Registration is not connected yet. Nothing has been sent.", true); return; }
-    say("Sending…", false);
-    fetch(FORM_ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({ name: name, email: email, topic: form.elements.topic.value, consent: true, _gotcha: form.elements._gotcha.value })
-    }).then(function (r) {
-      if (r.ok) { form.reset(); say("", false); done(email); }
-      else { say("Something went wrong. Please try again later.", true); }
-    }).catch(function () { say("Something went wrong. Please try again later.", true); });
-  });
+  addEventListener("load",placeNote);addEventListener("resize",placeNote);
+
+  // draw once on load
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+    svg.querySelectorAll("path").forEach((p,i)=>{p.style.fillOpacity=1;
+      const L=p.getTotalLength();
+      p.style.strokeDasharray=L;p.style.strokeDashoffset=L;
+      p.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:2600,delay:i*45,easing:"cubic-bezier(.3,.1,.2,1)",fill:"forwards"});
+    });
+  }
 })();
 
-(function () {
-  var hero = document.querySelector(".hero");
-  var img = document.getElementById("heroImg");
-  var vid = document.getElementById("heroVideo");
-  function ok() { hero.classList.add("has-media"); }
-  if (img.complete && img.naturalWidth) ok(); else img.addEventListener("load", ok);
-  vid.addEventListener("loadeddata", ok);
-  var gal = document.getElementById("gal");
-  var sec = document.getElementById("gallery");
-  function check() { if (gal.querySelector("figure")) sec.hidden = false; else sec.hidden = true; }
-  gal.querySelectorAll("figure").forEach(function (f) {
-    var im = f.querySelector("img");
-    function drop() { f.remove(); check(); }
-    if (im.complete && im.naturalWidth === 0) { drop(); return; }
-    im.addEventListener("error", drop);
-    im.addEventListener("load", check);
+/* ---------- language ---------- */
+const RU={
+ar_nav:"Основное меню",ar_dc:"Внутри холодильного склада",ar_fig:"Разрез холодильного склада в Алматы: камера заморозки, камера охлаждения и погрузочные доки",ar_zt:"Зоны склада",ar_int:"Почему важен холод",
+cp:"Скопировать адрес",cpd:"Скопировано",
+lv1:"Сейчас в Алматы",lv2:"В камере заморозки",
+dc_hint:"Прокрутите, чтобы войти внутрь",dc1t:"Жаркий июльский день в Алматы",dc1p:"Летняя жара — главный враг свежих продуктов и лекарств.",dc2t:"Камера охлаждения, +2…⁠+8 °C",dc2p:"Молочная продукция, свежие продукты и фармацевтика в стабильных условиях, какой бы ни была погода снаружи.",dc3t:"Камера заморозки, −25 °C",dc3p:"Мясо, рыба и замороженные продукты остаются в глубокой заморозке до дня отгрузки.",
+zt1:"Заморозка −25 °C",zt2:"Охлаждение +2…+8 °C",zt3:"Погрузочные доки",zt4:"Вторая очередь",
+zi1:"Камера заморозки −25 °C для мяса, рыбы, замороженных овощей, мороженого и других продуктов глубокой заморозки.",
+zi2:"Камера охлаждения +2…+8 °C для молочной продукции, свежих продуктов и фармацевтики, с непрерывным мониторингом температуры.",
+zi3:"Погрузочные доки: товар переходит из машины в холодильную камеру без разрыва холодовой цепи.",
+zi4:"Вторая очередь. Здание спроектировано так, чтобы его можно было расширить по мере роста спроса арендаторов.",
+nav1:"Склад",nav2:"Для кого",nav3:"Аренда",nav4:"Контакты",
+h1:"Холодильные склады у подножия Алатау.",
+lead:"Мы строим склады с контролируемой температурой в Алматы и Центральной Азии и сдаём их в долгосрочную аренду компаниям в сфере продуктов питания, фармацевтики и ритейла.",
+cta:"Узнать о площадях",cta2:"Посмотреть первый склад",peak:"Пик Талгар, 4 973 м",
+st_t:"Почему Kaganate",
+st_1:"Алматы вырос среди яблоневых садов. Фруктам, мясу, молоку и лекарствам на пути от производителя до прилавка нужно одно и то же: стабильный, надёжный холод.",
+st_2:"Kaganate создаёт этот холод. Мы проектируем холодильные склады вместе с компаниями, которые будут ими пользоваться, строим их по международным стандартам и владеем ими в долгосрочной перспективе, чтобы арендаторы занимались товаром, а не зданиями.",
+b_t:"Первый склад: Алматы, первая очередь",b_s:"В разработке. Площади для якорного арендатора открыты для предварительной аренды.",
+d_p2:"Вторая очередь",d_fz:"Заморозка",d_ch:"Охлаждение",d_dk:"Погрузочные",d_dk2:"доки",d_dim:"около 6 000 м² в первой очереди",
+s1t:"Расположение",s1d:"Алматинская область, Казахстан",s2t:"Площадь, первая очередь",s2d:"Около 6 000 м²",s3t:"Температурные зоны",s3d:"−25 °C и от +2 до +8 °C",s4t:"Оборудование",s4d:"Монтаж в 2027 году",s5t:"Развитие",s5d:"Место для второй очереди; строительство под заказчика",s6t:"Аренда",s6d:"Долгосрочная net-аренда",s7t:"Арендуемая площадь",s7d:"От 500 м²",s8t:"Эксплуатация",s8d:"Резервное питание, охрана 24/7, управляющая команда на месте",s9t:"Зелёный стандарт",s9d:"Планируется сертификация IFC EDGE",
+q1:"Яблоко апорт, собранное в сентябре, может оставаться хрустящим до весны, если ни разу не покинет холод.",
+q2:"То же верно для молока, мяса и вакцин. Холодовая цепь надёжна ровно настолько, насколько надёжен её самый слабый склад, а Центральной Азии нужно больше хороших складов.",
+tn_t:"Для компаний, которые кормят регион",
+t1:"Дистрибьюторы продуктов и FMCG",t1p:"Замороженный и охлаждённый товар рядом с магазинами и ресторанами города.",
+t2:"Фармацевтические компании",t2p:"Стабильные +2…+8 °C с непрерывным мониторингом температуры.",
+t3:"Розничные сети",t3p:"Региональный хаб для ежедневных поставок в супермаркеты.",
+t4:"Производители",t4p:"Мясо, молоко, фрукты и овощи сохраняются от сезона до сезона.",
+t5:"Логистические операторы",t5p:"Выделенные мощности для обслуживания ваших клиентов.",
+ls_t:"Как устроена аренда",
+p1:"Расскажите, что вам нужно",p1p:"Объёмы, температуры, локация и дата заезда.",
+p2:"Подпишите письмо о намерениях",p2p:"Необязывающее письмо закрепляет за вами площади и задаёт параметры проекта.",
+p3:"Мы проектируем и строим",p3p:"Мы финансируем и строим здание по вашей спецификации.",
+p4:"Начинайте работу",p4p:"Вы работаете по долгосрочному договору аренды. Мы владеем зданием и обслуживаем его.",
+f_co:"Компания",f_nm:"Ваше имя",f_em:"Рабочий e-mail",f_ph:"Телефон или WhatsApp",f_st:"Какое хранение вам нужно?",f_ch:"Выберите",f_o1:"Заморозка, −25 °C",f_o2:"Охлаждение, +2…+8 °C",f_o3:"Оба режима",f_o4:"Сухой склад",f_o5:"Пока не знаю",f_sz:"Сколько места? (м² или паллеты)",f_dt:"С какого времени?",f_d1:"Как можно скорее",f_d2:"Позже",f_ms:"Дополнительно (необязательно)",
+f_ok:"Я согласен(на), что Zerkin Capital Limited использует эти данные для ответа на мой запрос.",f_pt:"Как мы используем ваши данные",
+f_pp:"Мы используем ваши данные только для ответа на запрос. Ответственная компания — Zerkin Capital Limited, Лондон. Форму для нас обрабатывает сервис Formspree (США). Мы храним данные до отзыва вашего согласия, но не дольше 24 месяцев после последнего контакта. Вы можете в любое время запросить, исправить или удалить их: leasing@kaganate.com.",
+f_go:"Отправить запрос",f_s1:"Спасибо. Мы получили ваш запрос.",f_s2:"Мы ответим вам по e-mail:",f_s3:"Отправить ещё один запрос",f_or:"Или напишите нам:",
+ct_t:"Нужны холодильные площади в Алматы?",
+ct_p:"Сообщите, сколько площади вам нужно, при какой температуре и с какой даты. Мы ответим письменно с информацией о наличии и условиях.",
+lg1:"Kaganate — компания группы Zerkin Capital.<br>Zerkin Capital Limited, компания № 17356581<br>71–75 Shelton Street, London WC2H 9JQ"
+};
+const KK={
+ar_nav:"Негізгі мәзір",ar_dc:"Тоңазытқыш қойманың ішінде",ar_fig:"Алматыдағы тоңазытқыш қойманың кескіні: мұздату камерасы, салқындату камерасы және тиеу доктары",ar_zt:"Қойма аймақтары",ar_int:"Суық неге маңызды",
+cp:"Мекенжайды көшіру",cpd:"Көшірілді",
+lv1:"Қазір Алматыда",lv2:"Мұздату камерасында",
+dc_hint:"Ішке кіру үшін төмен айналдырыңыз",dc1t:"Алматыдағы ыстық шілде күні",dc1p:"Жазғы ыстық — жаңа піскен өнім мен дәрі-дәрмектің басты жауы.",dc2t:"Салқындату камерасы, +2…⁠+8 °C",dc2p:"Сыртта ауа райы қандай болса да, сүт өнімдері, жаңа піскен өнім мен фармацевтика тұрақты жағдайда сақталады.",dc3t:"Мұздату камерасы, −25 °C",dc3p:"Ет, балық және мұздатылған өнімдер жөнелтілетін күнге дейін мұздатылған күйінде сақталады.",
+zt1:"Мұздату −25 °C",zt2:"Салқындату +2…+8 °C",zt3:"Тиеу доктары",zt4:"Екінші кезең",
+zi1:"Ет, балық, мұздатылған көкөніс, балмұздақ және басқа да терең мұздатылған өнімдерге арналған −25 °C мұздату камерасы.",
+zi2:"Сүт өнімдері, жаңа піскен өнімдер мен фармацевтикаға арналған +2…+8 °C салқындату камерасы, температура үздіксіз бақыланады.",
+zi3:"Тиеу доктары: тауар көліктен тоңазытқыш камераға суық тізбек үзілмей өтеді.",
+zi4:"Екінші кезең. Ғимарат жалға алушылардың сұранысы өскен сайын кеңейтілетіндей жобаланған.",
+nav1:"Қойма",nav2:"Кімге арналған",nav3:"Жалға алу",nav4:"Байланыс",
+h1:"Алатау етегіндегі тоңазытқыш қоймалар.",
+lead:"Біз Алматы мен Орталық Азияда температурасы бақыланатын қоймалар салып, оларды азық-түлік, фармацевтика және бөлшек сауда компанияларына ұзақ мерзімге жалға береміз.",
+cta:"Алаң туралы білу",cta2:"Алғашқы қойманы көру",peak:"Талғар шыңы, 4 973 м",
+st_t:"Неге Kaganate",
+st_1:"Алматы алма бақтарының арасында өсті. Жеміске, етке, сүтке және дәрі-дәрмекке егістіктен сөреге дейін бір нәрсе қажет: тұрақты әрі сенімді суық.",
+st_2:"Kaganate сол суықты жасайды. Біз тоңазытқыш қоймаларды оларды пайдаланатын компаниялармен бірге жобалаймыз, халықаралық стандарттарға сай саламыз және ұзақ мерзімге иеленеміз. Осылайша жалға алушылар ғимаратпен емес, тауармен айналысады.",
+b_t:"Алғашқы қойма: Алматы, бірінші кезең",b_s:"Әзірленуде. Негізгі жалға алушыға арналған алаңдар алдын ала жалға беруге ашық.",
+d_p2:"Екінші кезең",d_fz:"Мұздату",d_ch:"Салқындату",d_dk:"Тиеу",d_dk2:"доктары",d_dim:"бірінші кезеңде шамамен 6 000 м²",
+s1t:"Орналасқан жері",s1d:"Алматы облысы, Қазақстан",s2t:"Ауданы, бірінші кезең",s2d:"Шамамен 6 000 м²",s3t:"Температуралық аймақтар",s3d:"−25 °C және +2…+8 °C",s4t:"Жабдық",s4d:"2027 жылы орнатылады",s5t:"Даму",s5d:"Екінші кезеңге орын бар; тапсырыс берушіге арнап салу мүмкін",s6t:"Жалға алу",s6d:"Ұзақ мерзімді net-жалдау",s7t:"Жалға алу ауданы",s7d:"500 м²-ден бастап",s8t:"Пайдалану",s8d:"Резервтік қуат көзі, тәулік бойы күзет, орнындағы басқарушы топ",s9t:"Жасыл стандарт",s9d:"IFC EDGE сертификаттауы жоспарлануда",
+q1:"Қыркүйекте терілген апорт алмасы суықтан бір рет те шықпаса, көктемге дейін қытырлақ күйінде қала алады.",
+q2:"Бұл сүтке, етке және вакциналарға да дәл солай қатысты. Суық тізбек өзінің ең әлсіз ғимаратындай ғана берік, ал Орталық Азияға жақсы ғимараттар көбірек керек.",
+tn_t:"Өңірді азықпен қамтамасыз ететін компаниялар үшін",
+t1:"Азық-түлік және FMCG дистрибьюторлары",t1p:"Мұздатылған және салқындатылған тауар қаладағы дүкендер мен мейрамханаларға жақын.",
+t2:"Фармацевтикалық компаниялар",t2p:"Температура үздіксіз жазылып отыратын тұрақты +2…+8 °C.",
+t3:"Бөлшек сауда желілері",t3p:"Супермаркеттерге күнделікті жеткізуге арналған өңірлік хаб.",
+t4:"Өндірушілер",t4p:"Ет, сүт, жеміс-жидек пен көкөніс бір маусымнан келесісіне дейін сақталады.",
+t5:"Логистикалық операторлар",t5p:"Өз клиенттеріңізге қызмет көрсетуге арналған бөлек қуаттар.",
+ls_t:"Бізбен жалға алу қалай жүреді",
+p1:"Не қажет екенін айтыңыз",p1p:"Көлем, температура, орналасқан жері және кіру күні.",
+p2:"Ниет хатына қол қойыңыз",p2p:"Міндеттемесіз хат алаңды брондап, жобаны айқындайды.",
+p3:"Біз жобалап, саламыз",p3p:"Ғимаратты сіздің талаптарыңызға сай қаржыландырып, саламыз.",
+p4:"Жұмысты бастаңыз",p4p:"Сіз ұзақ мерзімді жалдау бойынша жұмыс істейсіз. Ғимаратқа біз иелік етіп, қызмет көрсетеміз.",
+f_co:"Компания",f_nm:"Атыңыз",f_em:"Жұмыс e-mail мекенжайы",f_ph:"Телефон немесе WhatsApp",f_st:"Қандай сақтау қажет?",f_ch:"Таңдаңыз",f_o1:"Мұздату, −25 °C",f_o2:"Салқындату, +2…+8 °C",f_o3:"Екеуі де",f_o4:"Құрғақ қойма",f_o5:"Әзірге білмеймін",f_sz:"Қанша орын? (м² немесе паллет)",f_dt:"Қай уақыттан бастап?",f_d1:"Мүмкіндігінше тезірек",f_d2:"Кейінірек",f_ms:"Қосымша ақпарат (міндетті емес)",
+f_ok:"Zerkin Capital Limited компаниясының осы деректерді сұрауыма жауап беру үшін пайдалануына келісемін.",f_pt:"Деректеріңізді қалай пайдаланамыз",
+f_pp:"Деректеріңізді тек сұрауыңызға жауап беру үшін пайдаланамыз. Жауапты компания — Zerkin Capital Limited, Лондон. Нысанды біз үшін Formspree (АҚШ) қызметі өңдейді. Деректерді келісіміңізді қайтарып алғанға дейін, бірақ соңғы байланыстан кейін 24 айдан асырмай сақтаймыз. Оларды кез келген уақытта сұратуға, түзетуге немесе жоюға болады: leasing@kaganate.com.",
+f_go:"Сұрау жіберу",f_s1:"Рақмет. Сұрауыңызды алдық.",f_s2:"Сізге e-mail арқылы жауап береміз:",f_s3:"Тағы бір сұрау жіберу",f_or:"Немесе бізге жазыңыз:",
+ct_t:"Алматыда тоңазытқыш алаң керек пе?",
+ct_p:"Қанша алаң, қандай температурада және қай күннен бастап қажет екенін жазыңыз. Біз бос алаңдар мен шарттар туралы жазбаша жауап береміз.",
+lg1:"Kaganate — Zerkin Capital тобының компаниясы.<br>Zerkin Capital Limited, компания № 17356581<br>71–75 Shelton Street, London WC2H 9JQ"
+};
+const EN={};
+document.querySelectorAll("[data-i18n]").forEach(e=>EN[e.dataset.i18n]=e.textContent);
+document.querySelectorAll("[data-i18n-html]").forEach(e=>EN[e.dataset.i18nHtml]=e.innerHTML);
+
+/* keep the headline clear of the live temperature box */
+function fitLive(){
+  const L=document.getElementById("live"),S=document.getElementById("liveSpacer");if(!L||!S)return;
+  if(L.hidden||getComputedStyle(L).position!=="absolute"){S.style.width=S.style.height="0";return}
+  S.style.width=(L.offsetWidth+40)+"px";
+  S.style.height=Math.max(0,L.offsetTop+L.offsetHeight+12-S.offsetTop)+"px";
+}
+addEventListener("resize",fitLive);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitLive);
+function setLang(l){
+  const d=l==="ru"?RU:l==="kk"?KK:EN;
+  document.documentElement.lang=l;
+  document.title={ru:"Kaganate — холодильные склады у подножия Алатау",kk:"Kaganate — Алатау етегіндегі тоңазытқыш қоймалар",en:"Kaganate — cold storage at the foot of the Alatau"}[l];
+  document.querySelectorAll("[data-i18n-aria]").forEach(e=>{if(!e.dataset.ariaEn)e.dataset.ariaEn=e.getAttribute("aria-label");const v=l==="en"?e.dataset.ariaEn:d[e.dataset.i18nAria];if(v)e.setAttribute("aria-label",v)});
+  document.querySelectorAll("[data-i18n]").forEach(e=>{const v=d[e.dataset.i18n];if(v!=null)e.textContent=v});
+  document.querySelectorAll("[data-i18n-html]").forEach(e=>{const v=d[e.dataset.i18nHtml];if(v!=null)e.innerHTML=v});
+  document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));
+  const h=document.querySelector(".hero h1");
+  h.innerHTML=h.textContent.trim().split(/\s+/).map((w,i)=>`<span class="w"><span style="--i:${i}">${w}</span></span>`).join(" ");
+  const st=document.querySelector('.statement p[data-i18n="st_1"]');
+  st.classList.add("fill");
+  st.innerHTML=st.textContent.trim().split(/\s+/).map(w=>`<span class="w2">${w}</span>`).join(" ");
+  if(window.__fillUpdate)window.__fillUpdate();
+  fitLive();
+}
+document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
+document.querySelector(".hero h1").classList.add("rise");
+setLang("ru");
+setTimeout(()=>document.querySelector(".hero h1").classList.remove("rise"),2600);
+
+/* ---------- dynamic layer ---------- */
+(function(){
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hero=document.querySelector(".hero");
+
+  // interactive building zones
+  function pick(z){
+    document.querySelectorAll(".zone-tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.zone===z));
+    document.querySelectorAll(".zone-info p").forEach(p=>p.hidden=p.dataset.zone!==z);
+    document.querySelectorAll(".zone-hl").forEach(r=>r.classList.toggle("on",r.dataset.zone===z));
+  }
+  document.querySelectorAll(".zone-tabs button,.zone-hit").forEach(el=>el.addEventListener("click",()=>pick(el.dataset.zone)));
+  pick("frozen");
+
+  // leasing steps connect when reached
+  const steps=document.querySelector(".steps");
+  if(reduce){steps.classList.add("in")}else{
+    new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){steps.classList.add("in");o.disconnect()}}),{threshold:.4}).observe(steps);
+  }
+  // copy the email address
+  (function(){
+    const b=document.getElementById("copyMail");if(!b)return;
+    b.addEventListener("click",async()=>{
+      try{await navigator.clipboard.writeText("leasing@kaganate.com")}catch(e){return}
+      const lang=document.documentElement.lang,done={ru:"Скопировано",kk:"Көшірілді",en:"Copied"}[lang]||"Copied";
+      const prev=b.textContent;b.textContent=done;setTimeout(()=>{b.textContent=({ru:RU.cp,kk:KK.cp}[lang])||"Copy address"},1800);
+    });
+  })();
+
+  // the warehouse comes alive when it is on screen
+  (function(){
+    const fig=document.querySelector(".section-drawing");if(!fig)return;
+    new IntersectionObserver(es=>es.forEach(e=>{fig.classList.toggle("alive",e.isIntersecting);if(e.isIntersecting)fig.classList.add("arrived")}),{threshold:.35}).observe(fig);
+  })();
+
+  // live Almaty temperature (Open-Meteo)
+  (function(){
+    const box=document.getElementById("live"),out=document.getElementById("liveOut");
+    async function load(){
+      try{
+        const ctl=new AbortController();setTimeout(()=>ctl.abort(),6000);
+        const r=await fetch("https://api.open-meteo.com/v1/forecast?latitude=43.24&longitude=76.89&current=temperature_2m&timezone=Asia%2FAlmaty",{signal:ctl.signal});
+        const j=await r.json();const t=Math.round(j.current.temperature_2m);
+        out.textContent=(t>0?"+":t<0?"−":"")+Math.abs(t)+" °C";box.hidden=false;fitLive();
+      }catch(e){}
+    }
+    load();setInterval(load,15*60*1000);
+  })();
+
+  // top thermometer line
+  (function(){
+    const bar=document.getElementById("heatline");
+    const upd=()=>{const max=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${max>0?Math.min(1,scrollY/max):0})`};
+    addEventListener("scroll",()=>requestAnimationFrame(upd),{passive:true});addEventListener("resize",upd);upd();
+  })();
+
+  // statement fills in word by word as you scroll
+  (function(){
+    function upd(){
+      const p=document.querySelector(".statement p.fill");if(!p)return;
+      const words=p.querySelectorAll(".w2"),r=p.getBoundingClientRect(),vh=innerHeight;
+      const k=reduce?1:Math.max(0,Math.min(1,(vh*.85-r.top)/(vh*.55)));
+      const lit=Math.round(k*words.length);
+      words.forEach((w,i)=>w.classList.toggle("lit",i<lit));
+    }
+    window.__fillUpdate=upd;
+    addEventListener("scroll",()=>requestAnimationFrame(upd),{passive:true});addEventListener("resize",upd);upd();
+  })();
+
+  // step into the cold: scroll-driven temperature
+  (function(){
+    const sec=document.getElementById("descent"),box=sec.querySelector(".descent-sticky"),num=document.getElementById("tempNum"),dot=document.getElementById("tempDot"),stages=[...sec.querySelectorAll(".stage")];
+    const lerp=(a,b,t)=>a+(b-a)*t, clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+    const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
+    const stops=[[35,"#f0e2c4"],[8,"#eef2f1"],[2,"#dfeaee"],[-10,"#9fbcc6"],[-25,"#1f3540"]];
+    function colorAt(t){for(let i=0;i<stops.length-1;i++){const [ta,ca]=stops[i],[tb,cb]=stops[i+1];if(t<=ta&&t>=tb){const k=(ta-t)/(ta-tb),A=hex(ca),B=hex(cb);return "#"+A.map((v,j)=>Math.round(lerp(v,B[j],k)).toString(16).padStart(2,"0")).join("")}}return t>35?stops[0][1]:stops[stops.length-1][1]}
+    function tempAt(p){ // hold, fall, hold, fall, hold
+      if(p<.14)return 35; if(p<.42)return lerp(35,5,(p-.14)/.28);
+      if(p<.56)return 5;  if(p<.86)return lerp(5,-25,(p-.56)/.30); return -25}
+    let last=null;
+    function update(){
+      const r=sec.getBoundingClientRect(),span=sec.offsetHeight-innerHeight;
+      const p=clamp(-r.top/span,0,1), t=tempAt(p), shown=Math.round(t);
+      if(shown!==last){num.textContent=(shown>0?"+":shown<0?"−":"")+Math.abs(shown);last=shown}
+      box.style.setProperty("--bg",colorAt(t));
+      sec.style.setProperty("--frost",clamp((4-t)/26,0,1).toFixed(3));
+      box.style.color=t<-9?"#eef2f1":"#26363e";
+      dot.style.top=((35-t)/60*100).toFixed(2)+"%";
+      const st=p<.36?0:p<.74?1:2;
+      stages.forEach((s,i)=>s.classList.toggle("on",i===st));
+    }
+    box.style.setProperty("--bg","#f0e2c4");
+    addEventListener("scroll",()=>requestAnimationFrame(update),{passive:true});
+    addEventListener("resize",update);update();
+  })();
+
+  if(reduce)return;
+
+  // magnetic main button
+  (function(){
+    const b=document.querySelector(".hero .button");if(!b)return;
+    addEventListener("pointermove",e=>{
+      if(e.pointerType!=="mouse")return;
+      const r=b.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,d=Math.hypot(dx,dy);
+      b.style.transform=d<130?`translate(${(dx*.22).toFixed(1)}px,${(dy*.3).toFixed(1)}px)`:"";
+    },{passive:true});
+  })();
+
+  // the apple draws itself
+  (function(){
+    const svg=document.querySelector(".apple svg");if(!svg)return;
+    const paths=[...svg.querySelectorAll("path,circle")];
+    paths.forEach(p=>{const L=p.getTotalLength?p.getTotalLength():300;p.style.strokeDasharray=L;p.style.strokeDashoffset=L});
+    new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){paths.forEach((p,i)=>{const L=parseFloat(p.style.strokeDasharray);p.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:1800,delay:i*140,easing:"cubic-bezier(.3,.1,.2,1)",fill:"forwards"})});o.disconnect()}},{threshold:.45}).observe(svg);
+  })();
+
+  // smooth, weighted wheel scrolling (mouse and trackpad; touch stays native)
+  (function(){
+    let target=scrollY,current=scrollY,raf=null;
+    const max=()=>document.documentElement.scrollHeight-innerHeight;
+    function step(){
+      current+=(target-current)*.11;
+      if(Math.abs(target-current)<.5){current=target;raf=null}else{raf=requestAnimationFrame(step)}
+      window.scrollTo({top:current,behavior:"instant"});
+    }
+    addEventListener("wheel",e=>{
+      if(e.ctrlKey||e.defaultPrevented)return;
+      if(e.target.closest&&e.target.closest(".section-drawing"))return;
+      e.preventDefault();
+      if(!raf){target=current=scrollY}
+      target=Math.max(0,Math.min(max(),target+e.deltaY*(e.deltaMode===1?36:1)));
+      if(!raf)raf=requestAnimationFrame(step);
+    },{passive:false});
+    addEventListener("scroll",()=>{if(!raf){target=current=scrollY}},{passive:true});
+  })();
+
+  // light snowfall over the hero
+  let inView=true;
+  const cv=document.getElementById("snow"),cx=cv.getContext("2d");
+  let W=0,H=0,flakes=[],run=true;
+  function size(){const dpr=Math.min(devicePixelRatio||1,2);W=hero.clientWidth;H=hero.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+"px";cv.style.height=H+"px";cx.setTransform(dpr,0,0,dpr,0,0);
+    const count=Math.round(Math.min(70,W/18));flakes=Array.from({length:count},()=>({x:Math.random()*W,y:Math.random()*H,r:.6+Math.random()*1.8,v:.18+Math.random()*.45,w:Math.random()*Math.PI*2,a:.25+Math.random()*.45}))}
+  function snow(){
+    if(!run)return;
+    cx.clearRect(0,0,W,H);
+    for(const f of flakes){
+      f.y+=f.v;f.w+=.01;f.x+=Math.sin(f.w)*.25;
+      if(f.y>H+4){f.y=-4;f.x=Math.random()*W}
+      cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fillStyle=`rgba(127,163,175,${f.a})`;cx.fill();
+    }
+    requestAnimationFrame(snow);
+  }
+  size();addEventListener("resize",size);
+  new IntersectionObserver(es=>{inView=es[0].isIntersecting;const was=run;run=inView&&!document.hidden;if(run&&!was)requestAnimationFrame(snow)}).observe(hero);
+  document.addEventListener("visibilitychange",()=>{const was=run;run=inView&&!document.hidden;if(run&&!was)requestAnimationFrame(snow)});
+  requestAnimationFrame(snow);
+})();
+/* ---------- storage request form ----------
+   Put the Formspree address between the quotes, e.g. "https://formspree.io/f/abcdwxyz".
+   While it is empty, the form opens the visitor's email program with everything filled in. */
+const FORM_ENDPOINT="https://formspree.io/f/meakdjak";
+(function(){
+  const f=document.getElementById("ask"),m=document.getElementById("askMsg");if(!f)return;
+  const btn=f.querySelector("button[type=submit]");
+  const T={
+    en:{bad:"Please fill in all fields and check your email address.",wait:"Sending…",fail:"That didn't work. Please write to leasing@kaganate.com.",mail:"Your email program should open now. If it doesn't, write to leasing@kaganate.com.",agree:"Please tick the box so that we can answer you."},
+    ru:{bad:"Заполните все поля и проверьте адрес e-mail.",wait:"Отправляем…",fail:"Не удалось отправить. Напишите нам: leasing@kaganate.com.",mail:"Сейчас должна открыться ваша почтовая программа. Если нет, напишите на leasing@kaganate.com.",agree:"Поставьте отметку о согласии, чтобы мы могли вам ответить."},
+    kk:{bad:"Барлық жолды толтырып, e-mail мекенжайын тексеріңіз.",wait:"Жіберілуде…",fail:"Жіберілмеді. Бізге жазыңыз: leasing@kaganate.com.",mail:"Қазір пошта бағдарламаңыз ашылуы керек. Ашылмаса, leasing@kaganate.com мекенжайына жазыңыз.",agree:"Жауап бере алуымыз үшін келісім белгісін қойыңыз."}
+  };
+  let last=null;
+  function say(k,bad){last=[k,bad];m.textContent=k?(T[document.documentElement.lang]||T.en)[k]:"";m.classList.toggle("bad",!!bad)}
+  document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>{if(last)say(last[0],last[1])}));
+  const sent=document.getElementById("askSent");
+  function done(mail){
+    document.getElementById("askTo").textContent=mail;
+    f.hidden=true;sent.hidden=false;sent.focus({preventScroll:true});
+    sent.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  }
+  document.getElementById("askAgain").addEventListener("click",()=>{sent.hidden=true;f.hidden=false;el("company").focus()});
+  const need=["company","name","email","phone","storage","space","start"];
+  const el=n=>f.elements.namedItem(n);
+  function good(n){const e=el(n);return e.value.trim()!==""&&e.checkValidity()}
+  need.forEach(n=>["input","change"].forEach(t=>el(n).addEventListener(t,()=>{if(good(n))el(n).removeAttribute("aria-invalid")})));
+  f.addEventListener("submit",async ev=>{
+    ev.preventDefault();
+    const wrong=need.filter(n=>!good(n));
+    need.forEach(n=>wrong.includes(n)?el(n).setAttribute("aria-invalid","true"):el(n).removeAttribute("aria-invalid"));
+    if(wrong.length){say("bad",true);el(wrong[0]).focus();return}
+    if(!el("consent").checked){say("agree",true);el("consent").focus();return}
+    const d={};need.concat("message").forEach(n=>d[n]=el(n).value.trim());
+    const subject="Kaganate storage request: "+d.company;
+    if(!FORM_ENDPOINT){
+      const body=[["Company",d.company],["Name",d.name],["Email",d.email],["Phone",d.phone],["Storage",d.storage],["Space",d.space],["From",d.start],["Message",d.message]].map(x=>x[0]+": "+x[1]).join("\r\n");
+      say("mail",false);
+      location.href="mailto:leasing@kaganate.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+      return;
+    }
+    say("wait",false);btn.disabled=true;
+    try{
+      const r=await fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({...d,consent:"yes",language:document.documentElement.lang,_subject:subject,_gotcha:el("_gotcha").value})});
+      if(r.ok){f.reset();say("");done(d.email)}else say("fail",true);
+    }catch(e){say("fail",true)}
+    btn.disabled=false;
   });
 })();
+document.getElementById("yr").textContent=new Date().getFullYear();
 </script>
+</body>
+</html>
